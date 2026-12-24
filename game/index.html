@@ -81,10 +81,10 @@ h1.title{font-size:clamp(44px,8vw,82px);line-height:.95;text-align:center;letter
   background:radial-gradient(circle at 35% 30%,#D8FBFF,var(--cyan) 45%,#0077FF 90%);color:#fff;
   font-size:23px;font-weight:900;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,240,255,.65);text-shadow:1px 1px 0 #005}
 .card .cname{font-size:16.5px;font-weight:900;line-height:1.12;min-height:38px;display:grid;place-items:center}
-.card .art{height:76px;border-radius:11px;display:grid;place-items:center;border:3px solid rgba(36,19,50,.75);overflow:hidden;
+.card .art{height:68px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;border:3px solid rgba(36,19,50,.75);overflow:hidden;
   background:radial-gradient(circle at 50% 30%,hsl(var(--hue) 95% 72%),hsl(var(--hue) 85% 38%) 78%)}
-.card .art svg{width:72px;height:72px}
-.card .ctype{align-self:center;margin-top:-12px;padding:2px 15px;border-radius:10px;font-size:12px;letter-spacing:.14em;font-weight:900;color:#fff;background:#5B3A8C;border:2px solid #fff;z-index:1}
+.card .art svg{width:66px;height:66px}
+.card .ctype{align-self:center;margin-top:6px;flex:0 0 auto;padding:2px 15px;border-radius:10px;font-size:12px;letter-spacing:.14em;font-weight:900;color:#fff;background:#5B3A8C;border:2px solid #fff;z-index:1}
 .card.attack .ctype{background:#D6336C}.card.skill .ctype{background:#0B7285}.card.power .ctype{background:#7048E8}
 .card .ctext{font-size:14.5px;line-height:1.32;margin-top:7px;flex:1;font-weight:700}
 .card .rarity{font-size:11px;letter-spacing:.2em;color:#8E2A63;font-weight:900}
@@ -110,9 +110,19 @@ h1.title{font-size:clamp(44px,8vw,82px);line-height:.95;text-align:center;letter
 #piles .pile b{display:block;font-size:22px;color:var(--gold)}
 #enemies{display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding-top:20px}
 .enemy{width:240px;background:var(--panel);border:4px solid var(--purple);border-radius:20px;
-  padding:12px 14px 13px;display:flex;flex-direction:column;align-items:center;position:relative;cursor:pointer;
+  padding:12px 14px 13px;display:flex;flex-direction:column;align-items:center;position:relative;cursor:default;
   transition:border-color .15s,transform .15s;box-shadow:0 12px 28px rgba(0,0,0,.5);color:var(--ink)}
-.enemy:hover{transform:translateY(-3px) rotate(-.5deg)}
+.enemy.targetable{cursor:pointer}
+.enemy.targetable:hover{transform:translateY(-3px) rotate(-.5deg);border-color:var(--cyan)}
+.enemy.solo{cursor:default}.enemy.solo:hover{transform:none}
+.enemy.dead{cursor:default}.enemy.dead:hover{transform:none}
+.enemy.attacking{animation:enemyLunge .62s ease-in-out;z-index:5;border-color:var(--red)!important;
+  box-shadow:0 0 0 4px rgba(255,77,109,.75),0 18px 38px rgba(0,0,0,.65)}
+.enemy.attacking .intent{animation:intentFlash .62s ease-in-out}
+@keyframes enemyLunge{0%,100%{transform:translate(0,0) scale(1)}28%{transform:translate(-16px,10px) scale(1.07) rotate(-2deg)}
+  48%{transform:translate(-34px,18px) scale(1.12) rotate(-3deg)}68%{transform:translate(-10px,6px) scale(1.04)}}
+@keyframes intentFlash{0%,100%{filter:brightness(1)}40%{filter:brightness(1.65)}}
+.fighter.hit{animation:shake .45s}
 .enemy.targeted{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,209,102,.6),0 14px 30px rgba(0,0,0,.55)}
 .enemy.dead{opacity:.3;filter:grayscale(1)}
 .enemy.elite{border-color:var(--peach)} .enemy.boss{border-color:var(--pink);width:272px}
@@ -149,18 +159,28 @@ h1.title{font-size:clamp(44px,8vw,82px);line-height:.95;text-align:center;letter
 #map-wrap{position:relative;width:min(980px,96vw);height:min(640px,68vh);min-height:480px}
 #map-lines{position:absolute;inset:0;width:100%;height:100%}
 .node{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;z-index:2;color:var(--ink);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:default;
   background:radial-gradient(circle at 35% 28%,#5B3A8C,#1B1145 78%);border:4px solid var(--purple);
   box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.node:disabled{cursor:default;opacity:.58;filter:saturate(.55) brightness(.82)}
+.node:disabled:hover{transform:none}
 .node .nicon{font-size:28px;line-height:1;color:var(--gold)}
 .node .nlabel{font-size:11px;font-weight:900;letter-spacing:.03em}
-.node.available{border-color:var(--gold);cursor:pointer;animation:pulse 1.5s infinite}
-.node.available:hover{transform:scale(1.12) rotate(-2deg)}
-.node.done{opacity:.42;border-color:#6B5B95}.node.current{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.6)}
+.node.available{border-color:var(--gold);cursor:pointer;animation:pulse 1.5s infinite;z-index:4;opacity:1;filter:none;
+  background:radial-gradient(circle at 35% 28%,#8A5A12,#3A2405 82%);outline:3px solid rgba(255,209,102,.85);outline-offset:3px}
+.node.available .nicon{color:#FFE9A8}.node.available .nlabel{color:#fff}
+.node.available::after{content:"▶";position:absolute;right:-7px;top:-9px;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;color:#2A0A2E;background:var(--gold);border:2px solid #fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.55)}
+.node.available:hover{transform:scale(1.14) rotate(-2deg);filter:brightness(1.18)}
+.node.done{opacity:.42!important;border-color:#6B5B95}.node.current{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.6)}
 .node.boss{width:94px;height:94px;margin:-47px 0 0 -47px;background:radial-gradient(circle at 35% 28%,#C2255C,#4A0E2E 80%);border-color:var(--pink)}
 .node.boss .nicon{font-size:40px;color:#FFE3EC}
 .node.elite{border-color:var(--peach)} .node.rest{border-color:var(--green)} .node.shop{border-color:var(--gold)} .node.event{border-color:var(--cyan)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.6)}50%{box-shadow:0 0 0 15px rgba(255,209,102,0)}}
+.map-help{max-width:860px;text-align:center;font-size:15.5px;line-height:1.5;color:#EDE7FF;font-weight:700;
+  background:rgba(16,18,52,.72);border:2px solid rgba(255,209,102,.55);border-radius:14px;padding:9px 16px;margin-top:2px}
+.map-help b{color:var(--gold)}
 #legend{display:flex;gap:16px;font-size:14.5px;color:#E9E4FF;padding:8px 0 2px;flex-wrap:wrap;justify-content:center;font-weight:800}
 /* choices */
 .choices{display:flex;gap:26px;justify-content:center;align-items:flex-start;margin-top:18px;flex-wrap:wrap}
@@ -219,10 +239,10 @@ const T={
 en:{begin:"Begin the descent",continue:"Continue run",newRun:"New run",how:"How to play",deck:"Deck",help:"Help",mute:"Sound",lang:"PT",
 tag:"A <span class='p'>neon</span> roguelike deckbuilder of <span class='c'>cute-weird monsters</span> and <span class='o'>golden cards</span>",
 intro:"Cross <b>3 acts</b> of the glowing grove. Read every monster's <span class='p'>intent</span> before it strikes, build your deck card by card, gather relics, rest, haggle — and cut out the <b>Heartrot</b> at the grove's heart.",
-howBody:"<b>Combat:</b> 3 Energy, 5 cards a turn. Click a card to play it on the glowing target; click a monster to change target. The pill above a monster is <span class='p'>exactly</span> what it does next. <b>Exposed</b> = +50% damage taken · <b>Wilted</b> = −25% damage dealt · <b>Blight</b> = poison each turn · <b>Bloom</b> = +attack damage · <b>Thorns</b> = attackers take damage.<br><b>Map:</b> choose your path — battles, elites (relic!), campfires, shop, omens, treasure. Each act ends in a boss. Death ends the run; a new seed grows a new grove. Keys: 1–9 select, Enter play, ←/→ target, E end turn.",
+howBody:"<b>Combat:</b> 3 Energy, 5 cards a turn. Click a card to play it on the glowing target; click a monster to change target. The pill above a monster is <span class='p'>exactly</span> what it does next. <b>Exposed</b> = +50% damage taken · <b>Wilted</b> = −25% damage dealt · <b>Blight</b> = poison each turn · <b>Bloom</b> = +attack damage · <b>Thorns</b> = attackers take damage.<br><b>Map:</b> only glowing gold nodes with ▶ are clickable. You climb one floor at a time along the lines; at a fork you pick one branch and the other closes, so look ahead before committing. Battles, elites (relic!), campfires, shop, omens, treasure — each act ends in a boss. Death ends the run; a new seed grows a new grove. Keys: 1–9 select, Enter play, ←/→ target, E end turn.",
 act:"Act",floor:"Floor",gold:"Gold",seed:"Seed",hp:"HP",energy:"Energy",draw:"Draw",discard:"Discard",exhaust:"Exhaust",
 endTurn:"End Turn",incoming:"Incoming damage",safe:"No damage incoming — go bold!",log:"Grove log",you:"You",keeper:"Grove Keeper",
-choosePath:"Choose your path",legend:"⚔ Battle · ♛ Elite (relic) · ♥ Rest · ◈ Shop · ? Omen · ✦ Treasure · ☠ Boss",
+choosePath:"Choose your path",mapHelp:"Only the <b>glowing gold nodes with ▶</b> can be clicked — those are your choices right now. You climb <b>one floor at a time</b>, following the lines upward. At a <b>fork</b>, pick one branch: the other path closes, so peek ahead at where each line leads (elite = relic but tougher, rest = heal, shop = spend gold) before you commit. Every path ends at the boss on floor 7.",legend:"⚔ Battle · ♛ Elite (relic) · ♥ Rest · ◈ Shop · ? Omen · ✦ Treasure · ☠ Boss",
 victory:"Victory!",eliteFelled:"♛ Elite felled!",bossFelled:"☠ Boss felled!",chooseCard:"Choose a card for your deck",skip:"Skip",
 gainedGold:"gained",relicFound:"Relic found",shopTitle:"The Wandering Peddler",shopLede:"“Shiny cards, keeper! No refunds, only blooms.”",
 removeCard:"Remove a card — 50 gold",healShop:"Mend wounds — 40 gold (+18 HP)",leave:"Leave",sold:"SOLD",
@@ -242,10 +262,10 @@ bossWarn:"Boss ahead — rest and sharpen if you can!",saved:"Run autosaved in t
 pt:{begin:"Começar a descida",continue:"Continuar partida",newRun:"Nova partida",how:"Como jogar",deck:"Baralho",help:"Ajuda",mute:"Som",lang:"EN",
 tag:"Um deckbuilder roguelike <span class='p'>neon</span> de <span class='c'>monstrinhos fofos-esquisitos</span> e <span class='o'>cartas douradas</span>",
 intro:"Atravesse <b>3 atos</b> da floresta brilhante. Leia a <span class='p'>intenção</span> de cada monstro antes do golpe, monte seu baralho carta a carta, pegue relíquias, descanse, negocie — e arranque o <b>Heartrot</b> do coração da floresta.",
-howBody:"<b>Combate:</b> 3 de Energia, 5 cartas por turno. Clique numa carta para jogar no alvo brilhante; clique num monstro para trocar o alvo. A plaquinha sobre o monstro é <span class='p'>exatamente</span> o que ele faz em seguida. <b>Exposto</b> = +50% de dano sofrido · <b>Murcho</b> = −25% de dano causado · <b>Praga</b> = veneno por turno · <b>Florescer</b> = +dano de ataque · <b>Espinhos</b> = quem ataca sofre dano.<br><b>Mapa:</b> escolha o caminho — batalhas, elites (relíquia!), fogueiras, loja, presságios, tesouro. Cada ato termina num chefe. Morrer encerra a partida; uma nova semente faz uma nova floresta. Teclas: 1–9 seleciona, Enter joga, ←/→ alvo, E encerra o turno.",
+howBody:"<b>Combate:</b> 3 de Energia, 5 cartas por turno. Clique numa carta para jogar no alvo brilhante; clique num monstro para trocar o alvo. A plaquinha sobre o monstro é <span class='p'>exatamente</span> o que ele faz em seguida. <b>Exposto</b> = +50% de dano sofrido · <b>Murcho</b> = −25% de dano causado · <b>Praga</b> = veneno por turno · <b>Florescer</b> = +dano de ataque · <b>Espinhos</b> = quem ataca sofre dano.<br><b>Mapa:</b> só os nós dourados brilhando com ▶ são clicáveis. Você sobe um andar por vez seguindo as linhas; numa bifurcação, escolha um ramo e o outro fecha — olhe o caminho antes de decidir. Batalhas, elites (relíquia!), fogueiras, loja, presságios, tesouro — cada ato termina num chefe. Morrer encerra a partida; uma nova semente faz uma nova floresta. Teclas: 1–9 seleciona, Enter joga, ←/→ alvo, E encerra o turno.",
 act:"Ato",floor:"Andar",gold:"Ouro",seed:"Semente",hp:"Vida",energy:"Energia",draw:"Comprar",discard:"Descarte",exhaust:"Exaurir",
 endTurn:"Encerrar turno",incoming:"Dano vindo",safe:"Nenhum dano vindo — seja ousado!",log:"Diário da floresta",you:"Você",keeper:"Guardiã da Floresta",
-choosePath:"Escolha seu caminho",legend:"⚔ Batalha · ♛ Elite (relíquia) · ♥ Descanso · ◈ Loja · ? Presságio · ✦ Tesouro · ☠ Chefe",
+choosePath:"Escolha seu caminho",mapHelp:"Só os <b>nós dourados brilhando com ▶</b> podem ser clicados — são suas escolhas agora. Você sobe <b>um andar por vez</b>, seguindo as linhas para cima. Numa <b>bifurcação</b>, escolha um ramo: o outro caminho fecha, então olhe antes para onde cada linha leva (elite = relíquia, mas mais difícil; descanso = cura; loja = gastar ouro). Todos os caminhos terminam no chefe do andar 7.",legend:"⚔ Batalha · ♛ Elite (relíquia) · ♥ Descanso · ◈ Loja · ? Presságio · ✦ Tesouro · ☠ Chefe",
 victory:"Vitória!",eliteFelled:"♛ Elite derrotado!",bossFelled:"☠ Chefe derrotado!",chooseCard:"Escolha uma carta para o baralho",skip:"Pular",
 gainedGold:"ganhou",relicFound:"Relíquia encontrada",shopTitle:"O Mascate Errante",shopLede:"“Cartas brilhantes, guardiã! Sem devolução, só flores.”",
 removeCard:"Remover uma carta — 50 de ouro",healShop:"Curar feridas — 40 de ouro (+18 de vida)",leave:"Sair",sold:"VENDIDO",
@@ -309,13 +329,13 @@ function heroSVG(size){
 /* ---------------- data: cards ---------------- */
 /* fields: dmg hits block heal energy draw poison weak vuln strength thorns blockNext drawPerTurn all exhaust */
 const CARDS={
-thornJab:{name:"Thorn Jab",cost:1,type:"attack",rarity:"starter",hue:330,art:["cat","#FF5CA8","#8E2A63"],dmg:7,up:{dmg:10}},
+thornJab:{name:"Paw Jab",cost:1,type:"attack",rarity:"starter",hue:330,art:["cat","#FF5CA8","#8E2A63"],dmg:7,up:{dmg:10}},
 barkShield:{name:"Bark Shield",cost:1,type:"skill",rarity:"starter",hue:150,art:["golem","#7CFFB2","#0B7285"],block:6,up:{block:9}},
 emberPollen:{name:"Ember Pollen",cost:1,type:"attack",rarity:"starter",hue:28,art:["shroom","#FFB86B","#E8590C"],dmg:4,poison:3,up:{dmg:6,poison:5}},
 goldenSap:{name:"Golden Sap",cost:1,type:"skill",rarity:"starter",hue:45,art:["blob","#FFD166","#E8590C"],block:4,draw:1,up:{block:7,draw:1}},
 sunseed:{name:"Sunseed",cost:0,type:"skill",rarity:"common",hue:48,art:["blob","#FFE066","#FF922B"],energy:1,exhaust:true,up:{energy:2}},
 rootSnare:{name:"Root Snare",cost:1,type:"skill",rarity:"common",hue:130,art:["treant","#69DB7C","#087F5B"],weak:2,up:{weak:3}},
-vineLash:{name:"Vine Lash",cost:1,type:"attack",rarity:"common",hue:265,art:["cat","#BC6CFF","#5F3DC4"],dmg:3,hits:2,up:{dmg:4,hits:2}},
+vineLash:{name:"Vine Lash",cost:1,type:"attack",rarity:"common",hue:265,art:["treant","#BC6CFF","#5F3DC4"],dmg:3,hits:2,up:{dmg:4,hits:2}},
 dewdrop:{name:"Dewdrop",cost:0,type:"skill",rarity:"common",hue:190,art:["ghost","#A5F3FC","#00A8CC"],draw:2,exhaust:true,up:{draw:3}},
 sporeBurst:{name:"Spore Burst",cost:1,type:"attack",rarity:"common",hue:290,art:["shroom","#E599F7","#862E9C"],dmg:5,all:true,up:{dmg:8}},
 petalDart:{name:"Petal Dart",cost:0,type:"attack",rarity:"common",hue:335,art:["moth","#FF8FAB","#C2255C"],dmg:4,up:{dmg:7}},
@@ -650,19 +670,17 @@ function enemyAct(e){
     }else{e.block+=10;log(`${e.name}: ${m.label} (guard).`);}
   }
 }
-function endTurn(){
+function enemyPhaseStart(){
   /* blight ticks on enemies first */
   for(const e of living().slice()){
     if(e.poison>0){log(LANG==="pt"?`Praga fere ${e.name} por ${e.poison}.`:`Blight bites ${e.name} for ${e.poison}.`);
       const p=e.poison;e.poison=Math.max(0,e.poison-1);damageEnemy(e,p,"poison");}
   }
-  if(!living().length)return;
+  if(!living().length)return false;
   S.discardPile.push(...S.hand);S.hand=[];
-  for(const e of S.enemies.slice()){
-    if(e.hp>0)enemyAct(e);
-    if(S.hp<=0)return;
-    if(!living().length)return;
-  }
+  return true;
+}
+function enemyPhaseFinish(){
   if(S.playerPoison>0){
     log(LANG==="pt"?`A Praga fere você por ${S.playerPoison}.`:`Blight bites you for ${S.playerPoison}.`);
     S.hp-=S.playerPoison;fx("player","poison","-"+S.playerPoison);
@@ -677,15 +695,65 @@ function endTurn(){
   const first=living()[0];if(first&&!living().some(e=>e.uid===S.selectedEnemy))S.selectedEnemy=first.uid;
   log(LANG==="pt"?`Turno ${S.turn} — sua vez, guardiã.`:`Turn ${S.turn} — your move, keeper.`);
 }
+function endTurn(){
+  if(!enemyPhaseStart())return;
+  for(const e of S.enemies.slice()){
+    if(e.hp>0)enemyAct(e);
+    if(S.hp<=0)return;
+    if(!living().length)return;
+  }
+  enemyPhaseFinish();
+}
 const combatWon=()=>S.enemies.length>0&&living().length===0;
 const incomingDamage=()=>living().reduce((sum,e)=>sum+intentDamage(e),0);
 
 /* ---------------- audio (synthesized, optional) ---------------- */
-let audioCtx=null;
+let audioCtx=null,musicTimer=null,musicStep=0,musicGain=null;
+function ensureAudio(){
+  if(typeof window==="undefined")return null;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    return audioCtx;
+  }catch(e){return null;}
+}
+/* Opening theme: a gentle neon-grove loop (pentatonic melody + soft bass),
+   fully synthesized — no audio files. Starts on first interaction
+   (browser autoplay rules) and obeys the same mute button as the SFX. */
+const THEME_MELODY=[523,0,659,784,0,659,880,784,659,0,587,659,523,0,440,0,
+                    523,0,659,784,1047,0,880,784,659,587,523,587,659,0,0,0];
+const THEME_BASS=[131,0,0,196,0,0,175,0,147,0,0,196,131,0,0,0,
+                  131,0,0,196,0,0,220,0,175,0,147,0,131,0,0,0];
+function playThemeStep(){
+  if(!audioCtx||!S||S.muted)return;
+  const i=musicStep%THEME_MELODY.length;musicStep++;
+  const t0=audioCtx.currentTime+0.03;
+  const voice=(freq,type,vol,dur)=>{
+    if(!freq)return;
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol,t0+0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g).connect(musicGain);o.start(t0);o.stop(t0+dur+0.05);
+  };
+  voice(THEME_MELODY[i],"triangle",0.16,0.42);
+  voice(THEME_BASS[i],"sine",0.20,0.55);
+}
+function startMusic(){
+  if(!S||S.muted||musicTimer||typeof window==="undefined")return;
+  if(!ensureAudio())return;
+  if(!musicGain){musicGain=audioCtx.createGain();musicGain.gain.value=0.34;musicGain.connect(audioCtx.destination);}
+  playThemeStep();
+  musicTimer=setInterval(playThemeStep,268); /* ~112 BPM eighth notes */
+}
+function stopMusic(){
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+}
 function sfx(kind){
   if(!S||S.muted||typeof window==="undefined")return;
   try{
-    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(!ensureAudio())return;
     const notes={click:[660],play:[523,784],hurt:[196,147],coin:[988,1319],heal:[587,880],draw:[440],victory:[523,659,784,1047],defeat:[392,330,262]};
     (notes[kind]||notes.click).forEach((f,i)=>{
       const o=audioCtx.createOscillator(),g=audioCtx.createGain();
@@ -764,14 +832,18 @@ function renderMap(){
     lines+=`<line x1="${a.x}%" y1="${a.y}%" x2="${b.x}%" y2="${b.y}%" stroke="${active?"#FFD166":"rgba(188,108,255,.45)"}" stroke-width="${active?5:3}" stroke-dasharray="${active?"0":"7 7"}" stroke-linecap="round"/>`;});});
   const nodes=rows.flat().map(n=>{
     const p=pos(n),avail=S.available.includes(n.uid);
+    const leads=n.next.map(uid=>{const m=findNode(rows,uid);return m?NODE_LABEL[LANG][m.kind]:"";}).filter(Boolean).join(" / ");
+    const tip=avail?(LANG==="pt"?`Clique para entrar: ${NODE_LABEL[LANG][n.kind]} (andar ${n.floor})${leads?` \u2192 depois: ${leads}`:""}`:`Click to enter: ${NODE_LABEL[LANG][n.kind]} (floor ${n.floor})${leads?` \u2192 then: ${leads}`:""}`)
+      :(LANG==="pt"?`${NODE_LABEL[LANG][n.kind]} (andar ${n.floor}) — não alcançável agora`:`${NODE_LABEL[LANG][n.kind]} (floor ${n.floor}) — not reachable right now`);
     return `<button class="node ${n.kind} ${avail?"available":""} ${n.done?"done":""} ${S.currentNode===n.uid?"current":""}"
-      style="left:${p.x}%;top:${p.y}%" ${avail?`data-action="room" data-node="${n.uid}"`:"disabled"}
-      aria-label="${esc(NODE_LABEL[LANG][n.kind])} ${n.floor}">
+      style="left:${p.x}%;top:${p.y}%" ${avail?`data-action="room" data-node="${n.uid}"`:"disabled"} title="${esc(tip)}"
+      aria-label="${esc(tip)}">
       <span class="nicon">${NODE_ICON[n.kind]}</span><span class="nlabel">${esc(NODE_LABEL[LANG][n.kind])}</span></button>`;
   }).join("");
   const bossSoon=S.available.some(uid=>findNode(rows,uid)?.kind==="boss");
   return `<div class="screen"><h2>${L.act} ${S.act} · ${esc(L.acts[S.act-1])}</h2>
     <p class="lede">${bossSoon?"☠ "+L.bossWarn:L.choosePath}</p>
+    <p class="map-help">${L.mapHelp}</p>
     <div id="map-wrap"><svg id="map-lines">${lines}</svg>${nodes}</div>
     <div id="legend">${L.legend}</div></div>`;
 }
@@ -785,10 +857,12 @@ function renderCombat(){
     S.playerWeak>0?["debuff","☾ "+L.wilted+" "+S.playerWeak]:null,
     S.playerVuln>0?["debuff","◎ "+L.exposed+" "+S.playerVuln]:null,
   ]);
+  const solo=living().length===1;
   const enemies=S.enemies.map(e=>{
     const iv=intentView(e);
-    return `<button class="enemy ${e.elite?"elite":""} ${e.boss?"boss":""} ${e.hp<=0?"dead":""} ${S.selectedEnemy===e.uid&&e.hp>0?"targeted":""}"
-      id="enemy-${e.uid}" data-action="enemy" data-enemy="${e.uid}">
+    const targetable=!solo&&e.hp>0;
+    return `<button class="enemy ${e.elite?"elite":""} ${e.boss?"boss":""} ${e.hp<=0?"dead":""} ${solo&&e.hp>0?"solo":""} ${targetable?"targetable":""} ${S.selectedEnemy===e.uid&&e.hp>0?"targeted":""}"
+      id="enemy-${e.uid}" data-action="enemy" data-enemy="${e.uid}" ${targetable?`title="${LANG==="pt"?"Clique para mirar neste monstro":"Click to target this monster"}"`:""}>
       ${e.hp>0?`<span class="intent ${iv.calm?"calm":""}">${iv.icon} ${esc(iv.text)}<span class="ilabel">${esc(iv.label)}</span></span>`:""}
       <span class="fname">${esc(e.name)}${e.final&&e.phase===2?" · II":""}</span>
       <span class="portrait">${monsterSVG(e.art[0],e.art[1],e.art[2],e.uid)}</span>
@@ -1058,10 +1132,29 @@ function tryPlay(uid){
   }
   sfx("play");render();checkCombatEnd();
 }
-function doEndTurn(){
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function doEndTurn(){
   if(busy||S.screen!=="combat")return;
-  busy=true;endTurn();sfx("hurt");render();
-  setTimeout(()=>{busy=false;if(!checkCombatEnd()){sfx("draw");render();}},460);
+  busy=true;
+  if(!enemyPhaseStart()){busy=false;render();checkCombatEnd();return;}
+  render();
+  /* each monster visibly lunges before its move lands, one at a time */
+  for(const e of S.enemies.slice()){
+    if(e.hp<=0)continue;
+    const el=document.getElementById("enemy-"+e.uid);
+    if(el)el.classList.add("attacking");
+    sfx(e.intent&&e.intent.kind==="attack"?"hurt":"click");
+    await wait(620);
+    enemyAct(e);
+    render();
+    const hero=document.getElementById("player");
+    if(hero&&e.intent&&e.intent.kind==="attack"){hero.classList.add("hit");setTimeout(()=>hero.classList.remove("hit"),470);}
+    await wait(380);
+    if(S.hp<=0||!living().length)break;
+  }
+  if(S.hp>0&&living().length)enemyPhaseFinish();
+  busy=false;
+  if(!checkCombatEnd()){sfx("draw");render();}
 }
 function nextAct(){
   S.act++;S.floor=0;S.currentNode=null;S.map=buildMap(S.act,rand);
@@ -1075,6 +1168,9 @@ function startFresh(seed){
 
 /* ---------------- input ---------------- */
 function bindInput(){
+  const kickMusic=()=>startMusic();
+  document.addEventListener("pointerdown",kickMusic);
+  document.addEventListener("keydown",kickMusic);
   document.addEventListener("click",ev=>{
     const el=ev.target.closest("[data-action]");if(!el||el.disabled)return;
     const a=el.dataset.action;
@@ -1131,7 +1227,7 @@ function bindInput(){
     else if(a==="deck"){overlay="deck";render();}
     else if(a==="help"){overlay="help";render();}
     else if(a==="close-overlay"){overlay=null;render();}
-    else if(a==="mute"){S.muted=!S.muted;render();}
+    else if(a==="mute"){S.muted=!S.muted;if(S.muted)stopMusic();else startMusic();render();}
     else if(a==="lang"){LANG=LANG==="en"?"pt":"en";try{localStorage.setItem("gg-lang",LANG);}catch(e){}
       document.documentElement.lang=LANG==="pt"?"pt-BR":"en";render();}
   });
