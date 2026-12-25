@@ -18,7 +18,14 @@ the wandering peddler, answer omens, open treasure — and cut out
   turn, draw/discard/exhaust piles, Exposed/Wilted/Blight/Bloom/Thorns
   synergies, 10 relics, card rewards, shop removal and healing.
 - **Readable combat:** the pill above each monster is exactly its next move,
-  plus a live incoming-damage readout.
+  plus a live incoming-damage readout, floating damage numbers that spread
+  into lanes instead of overlapping, and a **Full deck** button in combat
+  (or the D key) showing every card you own grouped by hand / draw /
+  discard / exhaust.
+- **Balance (2026-12-25, beta feedback):** Acts 2 and 3 are tougher — more
+  enemy HP, harder-hitting elites (especially Act 2) and a stronger Maw
+  Mother — while Act 1 and the final boss THE HEARTROT are unchanged.
+  Simulated win rate went from ~30% to ~22% (300 automated runs).
 - **Original neon art:** cute-weird monsters and a chibi Grove Keeper drawn
   as SVG in code — pink `#FF5CA8`, cyan `#00F0FF`, purple `#BC6CFF` and
   peach `#FFB86B` on deep night `#0B0F2B`. No copied characters.
