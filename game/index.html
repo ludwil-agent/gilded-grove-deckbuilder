@@ -108,6 +108,17 @@ h1.title{font-size:clamp(44px,8vw,82px);line-height:.95;text-align:center;letter
 .orb.spent{filter:grayscale(.9) brightness(.5);box-shadow:none}
 #piles{display:flex;gap:18px;margin-top:12px;font-size:14px;text-align:center;font-weight:800}
 #piles .pile b{display:block;font-size:22px;color:var(--gold)}
+#piles button.pile{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:2px 4px;border-radius:10px}
+#piles button.pile:hover{background:rgba(0,240,255,.16)}
+.deck-btn{margin-top:10px;font-size:15.5px;font-weight:900;color:#2A0A2E;border-radius:12px;padding:9px 18px;
+  background:linear-gradient(180deg,var(--gold),var(--peach));border:3px solid #fff;box-shadow:0 5px 0 #9A5B13,0 10px 20px rgba(0,0,0,.5)}
+.deck-btn:hover{filter:brightness(1.09)}
+.deck-note{max-width:860px;text-align:center;font-size:15.5px;line-height:1.5;color:#EDE7FF;font-weight:700;margin:2px 0 4px}
+.deck-section{width:100%;max-width:1140px;margin-top:14px}
+.deck-section h3{color:var(--gold);font-size:20px;text-align:center;text-shadow:1px 1px 0 var(--pink)}
+.deck-section .deck-grid{max-height:none;overflow:visible;padding:12px 6px 2px;gap:16px}
+.deck-section .deck-grid .card{transform:scale(.84);margin:-9px -10px}
+.deck-empty{text-align:center;color:#CFC6FF;font-weight:700;padding:8px}
 #enemies{display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding-top:20px}
 .enemy{width:240px;background:var(--panel);border:4px solid var(--purple);border-radius:20px;
   padding:12px 14px 13px;display:flex;flex-direction:column;align-items:center;position:relative;cursor:default;
@@ -149,11 +160,13 @@ h1.title{font-size:clamp(44px,8vw,82px);line-height:.95;text-align:center;letter
   background:linear-gradient(180deg,var(--gold),var(--peach));border:3px solid #fff;box-shadow:0 7px 0 #9A5B13,0 14px 28px rgba(0,0,0,.55)}
 #end-turn:hover{filter:brightness(1.09)}
 .key-hint{font-size:12.5px;opacity:.8;display:block;font-weight:800}
-.fx{position:fixed;font-size:28px;font-weight:900;pointer-events:none;z-index:60;text-shadow:2px 2px 0 #000;
-  animation:floatUp 1.25s ease-out forwards;white-space:nowrap}
+.fx{position:fixed;font-size:28px;font-weight:900;pointer-events:none;z-index:60;white-space:nowrap;
+  text-shadow:2px 2px 0 #000,-1px -1px 0 rgba(0,0,0,.85),1px -1px 0 rgba(0,0,0,.85),-1px 1px 0 rgba(0,0,0,.85);
+  background:rgba(11,15,43,.55);border-radius:12px;padding:1px 10px;
+  animation:floatUp 1.25s ease-out forwards;opacity:0}
 .fx.dmg{color:var(--peach)}.fx.hurt{color:#FF8787}.fx.block{color:var(--cyan)}
 .fx.poison{color:#B2F75C}.fx.heal{color:var(--green)}.fx.buff{color:var(--gold)}.fx.debuff{color:var(--pink)}
-@keyframes floatUp{0%{opacity:0;transform:translateY(8px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.18)}100%{opacity:0;transform:translateY(-62px) scale(1)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}18%{opacity:1;transform:translate(-50%,0) scale(1.18)}100%{opacity:0;transform:translate(-50%,-62px) scale(1)}}
 .shake{animation:shake .35s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
 /* map */
 #map-wrap{position:relative;width:min(980px,96vw);height:min(640px,68vh);min-height:480px}
@@ -239,9 +252,9 @@ const T={
 en:{begin:"Begin the descent",continue:"Continue run",newRun:"New run",how:"How to play",deck:"Deck",help:"Help",mute:"Sound",lang:"PT",
 tag:"A <span class='p'>neon</span> roguelike deckbuilder of <span class='c'>cute-weird monsters</span> and <span class='o'>golden cards</span>",
 intro:"Cross <b>3 acts</b> of the glowing grove. Read every monster's <span class='p'>intent</span> before it strikes, build your deck card by card, gather relics, rest, haggle — and cut out the <b>Heartrot</b> at the grove's heart.",
-howBody:"<b>Combat:</b> 3 Energy, 5 cards a turn. Click a card to play it on the glowing target; click a monster to change target. The pill above a monster is <span class='p'>exactly</span> what it does next. <b>Exposed</b> = +50% damage taken · <b>Wilted</b> = −25% damage dealt · <b>Blight</b> = poison each turn · <b>Bloom</b> = +attack damage · <b>Thorns</b> = attackers take damage.<br><b>Map:</b> only glowing gold nodes with ▶ are clickable. You climb one floor at a time along the lines; at a fork you pick one branch and the other closes, so look ahead before committing. Battles, elites (relic!), campfires, shop, omens, treasure — each act ends in a boss. Death ends the run; a new seed grows a new grove. Keys: 1–9 select, Enter play, ←/→ target, E end turn.",
+howBody:"<b>Combat:</b> 3 Energy, 5 cards a turn. Click a card to play it on the glowing target; click a monster to change target. The pill above a monster is <span class='p'>exactly</span> what it does next. <b>Exposed</b> = +50% damage taken · <b>Wilted</b> = −25% damage dealt · <b>Blight</b> = poison each turn · <b>Bloom</b> = +attack damage · <b>Thorns</b> = attackers take damage.<br><b>Map:</b> only glowing gold nodes with ▶ are clickable. You climb one floor at a time along the lines; at a fork you pick one branch and the other closes, so look ahead before committing. Battles, elites (relic!), campfires, shop, omens, treasure — each act ends in a boss. Death ends the run; a new seed grows a new grove. The <b>Full deck</b> button in combat (or the D key) shows every card you own, grouped by hand / draw / discard / exhaust. Keys: 1–9 select, Enter play, ←/→ target, E end turn, D deck.",
 act:"Act",floor:"Floor",gold:"Gold",seed:"Seed",hp:"HP",energy:"Energy",draw:"Draw",discard:"Discard",exhaust:"Exhaust",
-endTurn:"End Turn",incoming:"Incoming damage",safe:"No damage incoming — go bold!",log:"Grove log",you:"You",keeper:"Grove Keeper",
+endTurn:"End Turn",fullDeck:"Full deck",hand:"Hand",deckNote:"Every card you own, grouped by where it is right now. The draw pile is shown A–Z so its order stays a surprise.",incoming:"Incoming damage",safe:"No damage incoming — go bold!",log:"Grove log",you:"You",keeper:"Grove Keeper",
 choosePath:"Choose your path",mapHelp:"Only the <b>glowing gold nodes with ▶</b> can be clicked — those are your choices right now. You climb <b>one floor at a time</b>, following the lines upward. At a <b>fork</b>, pick one branch: the other path closes, so peek ahead at where each line leads (elite = relic but tougher, rest = heal, shop = spend gold) before you commit. Every path ends at the boss on floor 7.",legend:"⚔ Battle · ♛ Elite (relic) · ♥ Rest · ◈ Shop · ? Omen · ✦ Treasure · ☠ Boss",
 victory:"Victory!",eliteFelled:"♛ Elite felled!",bossFelled:"☠ Boss felled!",chooseCard:"Choose a card for your deck",skip:"Skip",
 gainedGold:"gained",relicFound:"Relic found",shopTitle:"The Wandering Peddler",shopLede:"“Shiny cards, keeper! No refunds, only blooms.”",
@@ -262,9 +275,9 @@ bossWarn:"Boss ahead — rest and sharpen if you can!",saved:"Run autosaved in t
 pt:{begin:"Começar a descida",continue:"Continuar partida",newRun:"Nova partida",how:"Como jogar",deck:"Baralho",help:"Ajuda",mute:"Som",lang:"EN",
 tag:"Um deckbuilder roguelike <span class='p'>neon</span> de <span class='c'>monstrinhos fofos-esquisitos</span> e <span class='o'>cartas douradas</span>",
 intro:"Atravesse <b>3 atos</b> da floresta brilhante. Leia a <span class='p'>intenção</span> de cada monstro antes do golpe, monte seu baralho carta a carta, pegue relíquias, descanse, negocie — e arranque o <b>Heartrot</b> do coração da floresta.",
-howBody:"<b>Combate:</b> 3 de Energia, 5 cartas por turno. Clique numa carta para jogar no alvo brilhante; clique num monstro para trocar o alvo. A plaquinha sobre o monstro é <span class='p'>exatamente</span> o que ele faz em seguida. <b>Exposto</b> = +50% de dano sofrido · <b>Murcho</b> = −25% de dano causado · <b>Praga</b> = veneno por turno · <b>Florescer</b> = +dano de ataque · <b>Espinhos</b> = quem ataca sofre dano.<br><b>Mapa:</b> só os nós dourados brilhando com ▶ são clicáveis. Você sobe um andar por vez seguindo as linhas; numa bifurcação, escolha um ramo e o outro fecha — olhe o caminho antes de decidir. Batalhas, elites (relíquia!), fogueiras, loja, presságios, tesouro — cada ato termina num chefe. Morrer encerra a partida; uma nova semente faz uma nova floresta. Teclas: 1–9 seleciona, Enter joga, ←/→ alvo, E encerra o turno.",
+howBody:"<b>Combate:</b> 3 de Energia, 5 cartas por turno. Clique numa carta para jogar no alvo brilhante; clique num monstro para trocar o alvo. A plaquinha sobre o monstro é <span class='p'>exatamente</span> o que ele faz em seguida. <b>Exposto</b> = +50% de dano sofrido · <b>Murcho</b> = −25% de dano causado · <b>Praga</b> = veneno por turno · <b>Florescer</b> = +dano de ataque · <b>Espinhos</b> = quem ataca sofre dano.<br><b>Mapa:</b> só os nós dourados brilhando com ▶ são clicáveis. Você sobe um andar por vez seguindo as linhas; numa bifurcação, escolha um ramo e o outro fecha — olhe o caminho antes de decidir. Batalhas, elites (relíquia!), fogueiras, loja, presságios, tesouro — cada ato termina num chefe. Morrer encerra a partida; uma nova semente faz uma nova floresta. O botão <b>Baralho completo</b> no combate (ou a tecla D) mostra todas as suas cartas, agrupadas por mão / compra / descarte / exaurir. Teclas: 1–9 seleciona, Enter joga, ←/→ alvo, E encerra o turno, D baralho.",
 act:"Ato",floor:"Andar",gold:"Ouro",seed:"Semente",hp:"Vida",energy:"Energia",draw:"Comprar",discard:"Descarte",exhaust:"Exaurir",
-endTurn:"Encerrar turno",incoming:"Dano vindo",safe:"Nenhum dano vindo — seja ousado!",log:"Diário da floresta",you:"Você",keeper:"Guardiã da Floresta",
+endTurn:"Encerrar turno",fullDeck:"Baralho completo",hand:"Mão",deckNote:"Todas as suas cartas, agrupadas por onde estão agora. A pilha de compra aparece em ordem alfabética, para a ordem continuar surpresa.",incoming:"Dano vindo",safe:"Nenhum dano vindo — seja ousado!",log:"Diário da floresta",you:"Você",keeper:"Guardiã da Floresta",
 choosePath:"Escolha seu caminho",mapHelp:"Só os <b>nós dourados brilhando com ▶</b> podem ser clicados — são suas escolhas agora. Você sobe <b>um andar por vez</b>, seguindo as linhas para cima. Numa <b>bifurcação</b>, escolha um ramo: o outro caminho fecha, então olhe antes para onde cada linha leva (elite = relíquia, mas mais difícil; descanso = cura; loja = gastar ouro). Todos os caminhos terminam no chefe do andar 7.",legend:"⚔ Batalha · ♛ Elite (relíquia) · ♥ Descanso · ◈ Loja · ? Presságio · ✦ Tesouro · ☠ Chefe",
 victory:"Vitória!",eliteFelled:"♛ Elite derrotado!",bossFelled:"☠ Chefe derrotado!",chooseCard:"Escolha uma carta para o baralho",skip:"Pular",
 gainedGold:"ganhou",relicFound:"Relíquia encontrada",shopTitle:"O Mascate Errante",shopLede:"“Cartas brilhantes, guardiã! Sem devolução, só flores.”",
@@ -411,22 +424,34 @@ mawMother:{name:"Maw Mother",hp:122,boss:true,art:["blob","#BC6CFF","#4A0E2E"],m
 heartrot:{name:"THE HEARTROT",hp:168,boss:true,final:true,art:["heart","#FF4D6D","#4A0E2E"],moves:[{kind:"attack",value:13,label:"Rot Pulse"},{kind:"summon",value:1,label:"Call the Blight"},{kind:"attack",value:8,hits:2,label:"Twin Tendrils"},{kind:"blight",value:3,label:"Miasma"},{kind:"buff",value:2,label:"Deepen Roots"},{kind:"attack",value:18,label:"Heart Crush"}]},
 };
 let enemyUid=1;
+/* Act difficulty (beta feedback, 2026-12-25): Act 1 stays as calibrated and
+   THE HEARTROT is untouched; Acts 2 and 3 hit harder and take more killing,
+   with the biggest bump on Act 2 elites. hp = extra HP multiplier on top of
+   the base scaling below; dmg = flat bonus added to every attack hit. */
+const ACT_DIFFICULTY={
+  1:{hp:1,   dmg:0, eliteHp:1,    eliteDmg:0, bossHp:1,    bossDmg:0},
+  2:{hp:1.05,dmg:0, eliteHp:1.16, eliteDmg:1, bossHp:1.05, bossDmg:1},
+  3:{hp:1.08,dmg:0, eliteHp:1.20, eliteDmg:2, bossHp:1,    bossDmg:0},
+};
 function makeEnemy(id,act,floor,rand){
-  const d=ENEMIES[id],scale=d.boss?1:d.elite?(1+(act-1)*0.1)*(0.96+rand()*0.08):(1+(act-1)*0.14+floor*0.012)*(0.92+rand()*0.16);
+  const d=ENEMIES[id],diff=ACT_DIFFICULTY[act]||ACT_DIFFICULTY[1];
+  const baseScale=d.boss?1:d.elite?(1+(act-1)*0.1)*(0.96+rand()*0.08):(1+(act-1)*0.14+floor*0.012)*(0.92+rand()*0.16);
+  const scale=baseScale*(d.final?1:d.boss?diff.bossHp:d.elite?diff.eliteHp:diff.hp);
   const hp=Math.round(d.hp*scale);
+  const dmgBonus=d.final?0:d.boss?diff.bossDmg:d.elite?diff.eliteDmg:diff.dmg;
   return{uid:enemyUid++,id,name:d.name,art:d.art,elite:!!d.elite,boss:!!d.boss,final:!!d.final,
-    hp,maxHp:hp,block:0,poison:0,vuln:0,weak:0,strength:0,phase:1,
+    hp,maxHp:hp,block:0,poison:0,vuln:0,weak:0,strength:0,dmgBonus,phase:1,
     moveIndex:Math.floor(rand()*d.moves.length),intent:null};
 }
 function nextIntent(e){const d=ENEMIES[e.id];e.intent=d.moves[e.moveIndex%d.moves.length];e.moveIndex++;return e.intent;}
 function intentDamage(e){
   const m=e.intent;if(!m||m.kind!=="attack")return 0;
-  let per=m.value+e.strength;if(e.weak>0)per=Math.floor(per*0.75);
+  let per=m.value+e.strength+(e.dmgBonus||0);if(e.weak>0)per=Math.floor(per*0.75);
   return per*(m.hits||1);
 }
 function intentView(e){
   const m=e.intent;if(!m)return{icon:"?",text:"…",label:"",danger:0};
-  if(m.kind==="attack"){let per=m.value+e.strength;if(e.weak>0)per=Math.floor(per*0.75);const h=m.hits||1;
+  if(m.kind==="attack"){let per=m.value+e.strength+(e.dmgBonus||0);if(e.weak>0)per=Math.floor(per*0.75);const h=m.hits||1;
     return{icon:"⚔",text:h>1?`${per}×${h}`:`${per}`,label:m.label,danger:per*h};}
   const map={block:["⛨",m.value],buff:["▲","+"+m.value],hex:["☾","Hex"],blight:["☣",m.value],summon:["✚","Summon"],heal:["♥","+"+m.value]};
   const v=map[m.kind]||["?",m.label];return{icon:v[0],text:String(v[1]),label:m.label,danger:0,calm:true};
@@ -653,7 +678,7 @@ function playCard(uid){
 function enemyAct(e){
   const m=e.intent;if(!m||e.hp<=0)return;
   if(m.kind==="attack"){
-    let per=m.value+e.strength;if(e.weak>0)per=Math.floor(per*0.75);
+    let per=m.value+e.strength+(e.dmgBonus||0);if(e.weak>0)per=Math.floor(per*0.75);
     log(`${e.name}: ${m.label} (${per}${(m.hits||1)>1?"×"+m.hits:""}).`);
     for(let h=0;h<(m.hits||1);h++){damagePlayer(per,e);if(S.hp<=0)break;}
   }else if(m.kind==="block"){e.block+=m.value;fx("enemy-"+e.uid,"block","⛨+"+m.value);log(`${e.name}: ${m.label}.`);}
@@ -793,7 +818,7 @@ function renderTopbar(){
   <span class="stat">${L.floor} <b>${S.floor}/7</b></span>
   <span class="stat">🂠 <b>${S.deck.length}</b></span>
   <span id="relics">${S.relics.map(id=>`<span class="relic" title="${esc(RELICS[id].name)} — ${esc(RELICS[id][LANG]||RELICS[id].en)}">${RELICS[id].icon}</span>`).join("")}</span>
-  <button class="icon-btn" data-action="deck">${L.deck}</button>
+  <button class="icon-btn" data-action="deck">🂠 ${L.deck} (${S.deck.length})</button>
   <button class="icon-btn" data-action="help">?</button>
   <button class="icon-btn" data-action="mute">${S.muted?"🔇":"🔊"}</button>
   <button class="icon-btn" data-action="lang">${L.lang}</button>`;
@@ -892,10 +917,11 @@ function renderCombat(){
       ${playerBadges}
       <div id="energy-row">${orbs}<span>${L.energy} ${S.energy}/3</span></div>
       <div id="piles">
-        <span class="pile"><b>${S.drawPile.length}</b>${L.draw}</span>
-        <span class="pile"><b>${S.discardPile.length}</b>${L.discard}</span>
-        <span class="pile"><b>${S.exhaustPile.length}</b>${L.exhaust}</span>
+        <button class="pile" data-action="deck" title="${esc(L.fullDeck)}"><b>${S.drawPile.length}</b>${L.draw}</button>
+        <button class="pile" data-action="deck" title="${esc(L.fullDeck)}"><b>${S.discardPile.length}</b>${L.discard}</button>
+        <button class="pile" data-action="deck" title="${esc(L.fullDeck)}"><b>${S.exhaustPile.length}</b>${L.exhaust}</button>
       </div>
+      <button class="deck-btn" data-action="deck">🂠 ${L.fullDeck} (${S.deck.length})</button>
     </div>
     <div>
       <div id="enemies">${enemies}</div>
@@ -992,9 +1018,20 @@ function renderEnd(){
 }
 function renderOverlay(){
   const L=t();
-  if(overlay==="deck")return `<div class="overlay"><h2>🂠 ${L.yourDeck} (${S.deck.length})</h2>
-    <div class="deck-grid">${S.deck.map(c=>cardHTML(c)).join("")}</div>
+  if(overlay==="deck"){
+    const byName=a=>a.slice().sort((x,y)=>cardView(x).displayName.localeCompare(cardView(y).displayName));
+    if(S.screen==="combat"){
+      const zones=[[L.hand,S.hand],[L.draw,byName(S.drawPile)],[L.discard,byName(S.discardPile)],[L.exhaust,byName(S.exhaustPile)]];
+      return `<div class="overlay"><h2>🂠 ${L.fullDeck} (${S.deck.length})</h2>
+      <p class="deck-note">${L.deckNote}</p>
+      ${zones.map(([label,cards])=>`<div class="deck-section"><h3>${esc(label)} (${cards.length})</h3>
+        ${cards.length?`<div class="deck-grid">${cards.map(c=>cardHTML(c)).join("")}</div>`:`<div class="deck-empty">—</div>`}</div>`).join("")}
+      <button class="big-btn" data-action="close-overlay">${L.close}</button></div>`;
+    }
+    return `<div class="overlay"><h2>🂠 ${L.yourDeck} (${S.deck.length})</h2>
+    <div class="deck-grid">${byName(S.deck).map(c=>cardHTML(c)).join("")}</div>
     <button class="big-btn" data-action="close-overlay">${L.close}</button></div>`;
+  }
   if(overlay==="help")return `<div class="overlay"><h2>? ${L.how}</h2><div class="howto">${L.howBody}</div>
     <button class="big-btn" data-action="close-overlay">${L.close}</button></div>`;
   if(overlay==="remove")return `<div class="overlay"><h2>✂ ${L.removeCard}</h2>
@@ -1012,16 +1049,29 @@ function render(){
   $("overlay-root").innerHTML=renderOverlay();
   showFx();saveRun();
 }
+/* Floating numbers get a free "lane" on their target: a 3x3 grid of slots
+   around the anchor, each slot reserved while its number is still visible.
+   Several monsters hitting the keeper (or one multi-hit) therefore spread
+   out side by side / stacked instead of landing on top of each other. */
+const fxLanes={};
 function showFx(){
   if(!S.fx.length)return;
+  const now=Date.now();
   S.fx.splice(0).forEach((item,i)=>{
     const anchor=$(item.target);if(!anchor)return;
+    const lanes=fxLanes[item.target]||(fxLanes[item.target]=[]);
+    for(let k=lanes.length-1;k>=0;k--)if(now-lanes[k].until>0)lanes.splice(k,1);
+    let slot=0;while(slot<9&&lanes.some(l=>l.slot===slot))slot++;
+    if(slot>=9)slot=lanes.length%9;
+    lanes.push({slot,until:now+1150});
     const el=document.createElement("div");
     el.className="fx "+item.kind;el.textContent=item.text;
     const r=anchor.getBoundingClientRect();
-    el.style.left=(r.left+r.width/2-30+(i%3)*28)+"px";
-    el.style.top=(r.top+52+Math.floor(i/3)*32)+"px";
-    document.body.appendChild(el);setTimeout(()=>el.remove(),1300);
+    const dx=((slot%3)-1)*86,dy=-Math.floor(slot/3)*40;
+    el.style.left=(r.left+r.width/2+dx)+"px";
+    el.style.top=(r.top+44+dy)+"px";
+    el.style.animationDelay=(i*90)+"ms";
+    document.body.appendChild(el);setTimeout(()=>el.remove(),1450+i*90);
   });
 }
 function toast(text){
@@ -1233,7 +1283,9 @@ function bindInput(){
   });
   document.addEventListener("keydown",ev=>{
     if(ev.key==="Escape"){overlay=null;render();return;}
-    if(overlay||!S)return;
+    if(!S)return;
+    if(ev.key==="d"||ev.key==="D"){overlay=overlay==="deck"?null:"deck";render();return;}
+    if(overlay)return;
     if(S.screen==="title"&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();startFresh(S.seed);return;}
     if(S.screen!=="combat")return;
     if(ev.key==="e"||ev.key==="E"||ev.key===" "){ev.preventDefault();doEndTurn();}
