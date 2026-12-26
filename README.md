@@ -41,3 +41,19 @@ Screenshot scenes: `?shot=title|map|combat|boss|victory`.
 
 Built by Wilson de Jesus (Ludwil Unity) with AI assistance.
 Feedback and beta testers welcome!
+
+## License & names
+
+Source code: **[PolyForm Noncommercial License 1.0.0](LICENSE)** — free to
+study, test, use and share for **noncommercial purposes only**; commercial
+use of the code is not permitted under that license.
+
+This license applies to this and future versions; copies obtained under
+the previous MIT license remain governed by that license for those
+copies.
+
+**Gilded Grove** is a name and creative work of
+**Wilson de Jesus (Ludwil Unity)**, © 2026 — see [NOTICE.md](NOTICE.md).
+The license grants no right to use those names or branding as your own
+product. Want a commercial license or a partnership? Open an issue and let's
+talk.
