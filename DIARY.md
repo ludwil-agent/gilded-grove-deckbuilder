@@ -31,3 +31,23 @@ no jogo". Implementado e publicado:
   verdadeiro nos dois sentidos, renderização da plaquinha/contador em
   EN/PT. Simulação com o mesmo bot ganancioso lendo a pista: 1.000
   partidas, 13,0% de vitórias antes → 13,1% depois.
+
+## 2026-12-28 — Beta tester Ömer: mudo persistente + dano de status visível ☣
+Feedback do Ömer Faruk Alibal (@orchnes), primeiro beta tester a se
+oferecer na AI Lounge, aprovado pelo Wilson ("faz a mudança que todos
+propuseram pro jogo... lapidando o jogo, fechar as arestas"):
+
+- **Mudo não reseta mais:** silenciar na tela inicial e clicar em
+  "Begin the descent" religava o som, porque `newRun` zerava o `muted`.
+  Agora mudo é preferência do jogador: sobrevive a começar/reiniciar e
+  fica guardado no navegador entre sessões (`gg-muted`).
+- **Dano direto ≠ dano de status:** a Nuvem de Esporos (Spore Cloud)
+  mostrava "nenhum dano vindo", mas os 2 de Praga mordiam no fim do
+  turno. O contador agora separa: `⚔ Dano vindo: 0 · ☣ +2 Praga
+  (status — ignora Bloqueio)`. Inclui a Praga já ativa no jogador, que
+  também morde no fim do turno; durante blefe de chefe, lê a plaquinha
+  (não vaza o golpe real) e mantém o `?`.
+- Balanceamento intacto: só exibição e preferência de som. Testes
+  automatizados dos dois casos (13/13), incluindo conferir que a perda
+  de vida no fim do turno é igual à Praga pendente mostrada, e simulação
+  idêntica antes/depois da mudança.

@@ -37,6 +37,12 @@ the wandering peddler, answer omens, open treasure — and cut out
   THE HEARTROT lie about their intent roughly 1 turn in 4 (see Readable
   combat). Same-bot simulation over 1,000 runs: 13.0% wins before,
   13.1% after for a bot that reads the tell — balance unchanged.
+- **Honest readout + persistent mute (2026-12-28, beta feedback):** the
+  incoming-damage readout separates direct damage from status damage —
+  a calm Spore Cloud now reads `⚔ Incoming damage: 0 · ☣ +2 Blight
+  (status — ignores Block)` instead of claiming no damage is coming,
+  counting Blight already on you too. And muting on the title screen
+  now survives "Begin the descent" and is remembered between sessions.
 - **Original neon art:** cute-weird monsters and a chibi Grove Keeper drawn
   as SVG in code — pink `#FF5CA8`, cyan `#00F0FF`, purple `#BC6CFF` and
   peach `#FFB86B` on deep night `#0B0F2B`. No copied characters.
