@@ -17,8 +17,15 @@ the wandering peddler, answer omens, open treasure — and cut out
 - **Deckbuilding:** 24 original cards with upgrades, 3 Energy / 5 cards a
   turn, draw/discard/exhaust piles, Exposed/Wilted/Blight/Bloom/Thorns
   synergies, 10 relics, card rewards, shop removal and healing.
-- **Readable combat:** the pill above each monster is exactly its next move,
-  plus a live incoming-damage readout, floating damage numbers that spread
+- **Readable combat:** the pill above each monster is exactly its next move —
+  except **bosses sometimes bluff** (about 1 turn in 4, never on their first
+  turn, never twice in a row), showing a fake move of the opposite kind:
+  attacking when they look calm, or calming down when they look ready to
+  strike. The tell is a dashed, slightly tilted pill with a tiny `?`, the
+  incoming-damage readout is marked `?` while a bluff is up, and the log
+  reveals the real move when it lands ("It was a bluff!"). Executed moves
+  are unchanged, so balance is untouched. Plus a live incoming-damage
+  readout, floating damage numbers that spread
   into lanes instead of overlapping, and a **Full deck** button in combat
   (or the D key) showing every card you own grouped by hand / draw /
   discard / exhaust.
@@ -26,6 +33,10 @@ the wandering peddler, answer omens, open treasure — and cut out
   enemy HP, harder-hitting elites (especially Act 2) and a stronger Maw
   Mother — while Act 1 and the final boss THE HEARTROT are unchanged.
   Simulated win rate went from ~30% to ~22% (300 automated runs).
+- **Boss bluff (2026-12-28, beta feedback):** Moth Queen, Maw Mother and
+  THE HEARTROT lie about their intent roughly 1 turn in 4 (see Readable
+  combat). Same-bot simulation over 1,000 runs: 13.0% wins before,
+  13.1% after for a bot that reads the tell — balance unchanged.
 - **Original neon art:** cute-weird monsters and a chibi Grove Keeper drawn
   as SVG in code — pink `#FF5CA8`, cyan `#00F0FF`, purple `#BC6CFF` and
   peach `#FFB86B` on deep night `#0B0F2B`. No copied characters.
