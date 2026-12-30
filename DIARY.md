@@ -51,3 +51,53 @@ propuseram pro jogo... lapidando o jogo, fechar as arestas"):
   automatizados dos dois casos (13/13), incluindo conferir que a perda
   de vida no fim do turno é igual à Praga pendente mostrada, e simulação
   idêntica antes/depois da mudança.
+
+## 2026-12-29 — Robert jogou de novo: recorde no Ato 3 + rodada de lapidação 🎴
+Robert C. Alfredson chegou ao chefe do Ato 3 (recorde dele: 4.974 pontos,
+~33 min) e deixou observações detalhadas. Wilson aprovou aplicar tudo,
+deixar o jogo mais bonito com personagens mais 2D, e responder depois.
+Aplicado e publicado:
+
+1. **Revelação de carta de presságio:** Trade Blood (e Sing along) agora
+   mostram a carta adquirida numa tela de revelação com virada animada,
+   igual às recompensas — antes ela entrava no baralho sem ser vista.
+2. **Ouro explicado cedo:** tooltip no indicador de ouro da barra
+   (compra cartas/relíquias/cura/remoção na loja) + ajuda EN/PT.
+3. **Texto sem vazar da carta:** cartas de texto longo (Seed Bomb, Wild
+   Growth e cia.) ganham layout compacto (fonte menor, arte menor, texto
+   centralizado com trava de overflow) — nada passa da borda inferior.
+4. **Cartas compradas visíveis:** efeito de compra (ex.: Second Spring)
+   destaca as cartas novas com animação/brilho e registra no diário do
+   jogo ("Drew: X, Y"). Compra de início de turno não polui o diário.
+5. **Remoção explicada:** a opção de 50 de ouro no Mascate e a tela de
+   remoção explicam que baralho enxuto compra as cartas fortes mais
+   seguido — exatamente a dúvida do Robert.
+6. **Exhaust na ajuda:** botão "?" explica Exaurir (sai da batalha após
+   um uso, volta na próxima; Poderes também), junto de Bloom e cia.
+7. **Spore Burst investigado:** o código já acertava todos (alvos =
+   vivos, com teste novo cobrindo normal/melhorada/inimigo morto no meio).
+   A leitura mais provável do relato: um inimigo já estava morto ou o
+   número flutuante se sobrepôs. Sem mudança de regra; agora há teste
+   garantindo o comportamento.
+8. **Persistência:** já existia (autosave a cada render + Continue, até
+   no meio da batalha) — faltava contar ao jogador: nota na tela inicial
+   EN/PT explicando que fechar a aba e continuar retoma daqui.
+9. **Música/animação dinâmicas:** um tema por ato (Ato 1 claro, Ato 2
+   mais baixo, Ato 3 tenso) e pulso próprio em sala de chefe, tudo
+   sintetizado; fundo muda por ato, barra avermelha no chefe,
+   monstrinhos balançam parados (chefes com brilho pulsante), respeitando
+   prefers-reduced-motion. Leve para celular.
+10. **Identidade visual 2D mais bonitinha:** camada de detalhe em todos
+    os monstrinhos (sombra no chão, brilho de barriga, faíscas e um
+    acessório por tipo: laço, flor, folha, coroa do Plush King/Heartrot),
+    heroína com laço, fundo das artes das cartas com bolinhas. Arte
+    original em SVG, estilo desenho caprichado, sem arquivo externo.
+
+Testes: suíte nova `tests/robert-feedback.cjs` — 12/12 (Spore Burst/
+Seed Bomb em todos, compra registrada e destacada, texto longo compacto,
+revelação, tooltip/remoção/Exhaust EN+PT, autosave, temas/arte, regressões
+Ömer e Demian). Simulação com bot ganancioso: 4/300 vitórias antes e
+depois (A/B idêntico — balanceamento intacto; bot mais fraco que o da
+medição de 13% registrada em 28/12, por isso o número absoluto menor).
+Mensagem profissional ao Robert preparada para o ok do Wilson antes do
+envio, pelo fluxo dele.
