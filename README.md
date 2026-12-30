@@ -5,7 +5,7 @@ A colorful neon roguelike deckbuilder that runs in the browser, no install.
 **Play:** https://ludwil-agent.github.io/gilded-grove-deckbuilder/game/
 
 Cross **3 acts** of the glowing grove — Neon Grove, Velvet Mire and the
-Heartrot Canopy. Read every pixel-art monster's intent before it strikes,
+Heartrot Canopy. Read every comic-book monster's intent before it strikes,
 build your deck card by card, gather relics, rest at campfires, haggle with
 the wandering peddler, answer omens, open treasure — and cut out
 **THE HEARTROT**, the final boss, in its two-phase fight.
@@ -43,16 +43,20 @@ the wandering peddler, answer omens, open treasure — and cut out
   (status — ignores Block)` instead of claiming no damage is coming,
   counting Blight already on you too. And muting on the title screen
   now survives "Begin the descent" and is remembered between sessions.
-- **Original pixel-art RPG chibi premium art (2026-12-29):** every
-  character — Grove Keeper, common monsters, elites and bosses (Plush
-  King, THE HEARTROT) — redrawn on a 32×30 pixel grid in Wilson's master
-  prompt style: 16-bit RPG sprites with a modern finish, dark outline,
-  3+ shading levels, identity and palette preserved per character, drawn
-  in code as crisp pixel blocks (no image files, light on weak phones).
-  Grown-up stylized look — fangs, angry brows, thorn crown; no bows,
-  flowers or cheeks. Neon palette: pink `#FF5CA8`, cyan `#00F0FF`,
-  purple `#BC6CFF`, peach `#FFB86B` on deep night `#0B0F2B`.
-  No copied characters.
+- **Original 1990s comic-book (HQ) art (2026-12-30):** Wilson did not
+  like the code-drawn pixel art, so he generated every character himself
+  in his own generator, in the 1990s comic-book style of his reference —
+  bold ink outlines, dramatic cel shading, vibrant saturated colors,
+  dynamic poses. All 15 paintings ship in the game: Grove Keeper witch,
+  black cat, ghost, pink horned Maw Mother, eye-winged moth, glowing-core
+  golem, boar, golden-antler stag, treant, mushroom, fish, imp, Plush
+  King (button eye + crown), THE HEARTROT (thorn crown + exposed heart)
+  and the green Maw Blob. Each was cut out from its white background with
+  clean transparency, trimmed and resized to display size (max 336px,
+  WebP ~30 KB each, ~468 KB total in `game/art/`) so it stays light on
+  weak phones. Neon palette: pink `#FF5CA8`, cyan `#00F0FF`, purple
+  `#BC6CFF`, peach `#FFB86B` on deep night `#0B0F2B`. No copied
+  characters.
 - **Friendly:** English/Portuguese toggle, autosave in the browser, best
   score, keyboard (1–9, Enter, arrows, E) and mouse/touch, synthesized
   sound with mute, shareable `?seed=` runs, fully static/offline.

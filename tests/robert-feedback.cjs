@@ -110,42 +110,51 @@ check("autosave fields survive JSON round-trip incl. justDrawn", () => {
   assert.ok(html.includes("continueNote"), "persistence note missing on title");
 });
 
-/* 9/10. Music themes per act/boss + pixel-art RPG chibi premium sprites
-   (Wilson master prompt, 2026-12-29: less infantile, more grown-up) */
+/* 9/10. Music themes per act/boss + 1990s comic-book (HQ) character art
+   (2026-12-30: Wilson generated every character in his own generator,
+   replacing the code-drawn pixel art he did not like) */
 check("music themes for acts 1-3 and boss; idle/boss animation kept", () => {
   for (const needle of ["THEMES={", "boss:{melody", "currentTheme",
     "idleBob", "bossGlow", "act-2", "act-3", "boss-room",
-    "PIXEL_SPRITES={", "crispEdges", "pixelated"]) {
+    "HQ_ART={", "hq-art", "object-fit:contain"]) {
     assert.ok(html.includes(needle), "missing: " + needle);
   }
+  assert.ok(!html.includes("PIXEL_SPRITES") && !html.includes("pixelated"),
+    "pixel art still present");
 });
-check("every character is a 32x30 pixel sprite with 3+ shading levels", () => {
-  const kinds = ["hero","cat","ghost","moth","golem","boar","stag","treant",
-    "shroom","fish","plush","heart","imp","blob"];
+check("every character renders its HQ painting; files exist and stay light", () => {
+  const kinds = ["hero","cat","ghost","maw","moth","golem","boar","stag",
+    "treant","shroom","fish","plush","heart","imp","blob"];
+  let total = 0;
   for (const kind of kinds) {
-    const rows = G.PIXEL_SPRITES[kind];
-    assert.ok(rows, "missing sprite " + kind);
-    assert.strictEqual(rows.length, 30, kind + " rows");
-    rows.forEach(r => assert.ok(r.length <= 32, kind + " row too wide"));
-    const chars = new Set(rows.join("").replace(/\./g, ""));
-    assert.ok(chars.has("K"), kind + " has no dark outline");
-    assert.ok(["B","L","H","D"].filter(c => chars.has(c)).length >= 3,
-      kind + " needs 3+ shading levels");
-    const svg = kind === "hero" ? G.heroSVG(126)
+    const file = path.join(__dirname, "..", "game", G.HQ_ART[kind]);
+    assert.ok(fs.existsSync(file), "missing art file " + G.HQ_ART[kind]);
+    const size = fs.statSync(file).size;
+    assert.ok(size > 5000 && size < 90000, kind + " art size " + size);
+    total += size;
+    const img = kind === "hero" ? G.heroSVG(126)
       : G.monsterSVG(kind, "#FF5CA8", "#5F3DC4", 7);
-    assert.ok(svg.includes('viewBox="0 0 32 32"') && svg.includes("<rect"),
-      kind + " does not render as pixel blocks");
-    assert.ok(!svg.includes("<ellipse") && !svg.includes("radialGradient"),
-      kind + " still has soft cartoon shapes");
+    assert.ok(img.includes("<img") && img.includes(G.HQ_ART[kind]),
+      kind + " does not render its painting");
   }
+  assert.ok(total < 700000, "art total too heavy: " + total);
+  // every card and enemy kind resolves to a painting
+  for (const c of Object.values(G.CARDS))
+    assert.ok(G.HQ_ART[c.art[0]], "card art kind without painting: " + c.art[0]);
+  for (const e of Object.values(G.ENEMIES))
+    assert.ok(G.HQ_ART[e.art[0]], "enemy art kind without painting: " + e.art[0]);
 });
-check("identity kept, infantile accessories gone (no bow/flower/cheeks)", () => {
-  assert.ok(!html.includes("bow(112") && !html.includes("cheeks(") &&
-    !html.includes("sparkle("), "cute accessory layer still present");
-  // crown stays where it IS the identity (Plush King, Heartrot thorns)
-  assert.ok(G.PIXEL_SPRITES.plush.join("").includes("G"), "plush crown gone");
-  assert.ok(G.PIXEL_SPRITES.heart.join("").includes("n"), "heartrot thorns gone");
-  assert.ok(G.heroSVG(126).includes("FF5CA8"), "hero dress color gone");
+check("Maw Mother has her own painting; bosses keep identity art", () => {
+  assert.strictEqual(G.monsterArt("blob", "mawMother"), G.HQ_ART.maw);
+  assert.ok(G.monsterSVG("blob", "#BC6CFF", "#4A0E2E", 9, "mawMother")
+    .includes("art/maw.webp"));
+  assert.ok(G.monsterSVG("plush", "#FFB86B", "#862E9C", 9, "plushKing")
+    .includes("art/plush.webp"));
+  assert.ok(G.monsterSVG("heart", "#FF4D6D", "#4A0E2E", 9, "heartrot")
+    .includes("art/heart.webp"));
+  assert.ok(G.heroSVG(196).includes("art/hero.webp"), "hero painting gone");
+  assert.ok(html.includes("1990s comic-book monsters") &&
+    html.includes("monstros em HQ anos 90"), "HQ texts EN/PT missing");
 });
 
 /* Regressions: Ömer (mute pref + blight readout), Demian (boss bluff) */

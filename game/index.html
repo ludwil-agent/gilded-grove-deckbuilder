@@ -50,7 +50,7 @@ h1.title{font-size:clamp(44px,8vw,82px);line-height:.95;text-align:center;letter
 .subtitle{text-align:center;font-size:clamp(17px,2.6vw,22px);color:#E9E4FF;margin:10px 0 2px;font-weight:700}
 .subtitle .p{color:var(--pink)}.subtitle .c{color:var(--cyan)}.subtitle .o{color:var(--peach)}
 .hero-row{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:6px;flex-wrap:wrap}
-.hero-row svg{filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+.hero-row img{filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
 .bob{animation:bob 2.6s ease-in-out infinite}.bob2{animation:bob 3.1s ease-in-out infinite reverse}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .big-btn{margin-top:18px;font-size:24px;font-weight:900;letter-spacing:.04em;color:#2A0A2E;
@@ -88,12 +88,12 @@ h1.title{font-size:clamp(44px,8vw,82px);line-height:.95;text-align:center;letter
     radial-gradient(4px 4px at 72% 82%,rgba(255,255,255,.55) 50%,transparent 51%),
     radial-gradient(3px 3px at 26% 78%,rgba(255,255,255,.5) 50%,transparent 51%),
     radial-gradient(circle at 50% 30%,hsl(var(--hue) 95% 74%),hsl(var(--hue) 85% 38%) 80%)}
-.card .art svg{width:66px;height:66px}
+.card .art img{height:66px;max-width:100%;object-fit:contain}
 .card .ctype{align-self:center;margin-top:6px;flex:0 0 auto;padding:2px 15px;border-radius:10px;font-size:12px;letter-spacing:.14em;font-weight:900;color:#fff;background:#5B3A8C;border:2px solid #fff;z-index:1}
 .card.attack .ctype{background:#D6336C}.card.skill .ctype{background:#0B7285}.card.power .ctype{background:#7048E8}
 .card .ctext{font-size:14.5px;line-height:1.3;margin-top:6px;flex:1;font-weight:700;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .card.longtext .ctext{font-size:13px;line-height:1.24}
-.card.longtext .art{height:56px}.card.longtext .art svg{width:54px;height:54px}
+.card.longtext .art{height:56px}.card.longtext .art img{height:54px}
 .card.longtext .cname{min-height:32px;font-size:15.5px}
 .card .rarity{flex:0 0 auto;padding-bottom:1px}
 .card.just-drawn{animation:drawPop .9s ease-out;outline:4px solid var(--cyan);outline-offset:2px;z-index:8}
@@ -103,15 +103,15 @@ h1.title{font-size:clamp(44px,8vw,82px);line-height:.95;text-align:center;letter
 @keyframes revealFlip{0%{transform:rotateY(90deg) scale(.7);filter:brightness(2)}60%{transform:rotateY(-8deg) scale(1.09)}100%{transform:rotateY(0) scale(1)}}
 .gold-stat{cursor:help;border-bottom:2px dotted var(--gold);border-radius:4px}
 .remove-hint{font-size:14.5px;line-height:1.45;color:#EDE7FF;font-weight:700;margin-top:8px}
-.enemy .portrait svg,.fighter .portrait svg{animation:idleBob 2.8s ease-in-out infinite}
-.enemy.boss .portrait svg{animation:idleBob 2.1s ease-in-out infinite,bossGlow 2.4s ease-in-out infinite}
-.enemy:nth-child(2) .portrait svg{animation-delay:.7s}.enemy:nth-child(3) .portrait svg{animation-delay:1.3s}
+.enemy .portrait img,.fighter .portrait img{animation:idleBob 2.8s ease-in-out infinite}
+.enemy.boss .portrait img{animation:idleBob 2.1s ease-in-out infinite,bossGlow 2.4s ease-in-out infinite}
+.enemy:nth-child(2) .portrait img{animation-delay:.7s}.enemy:nth-child(3) .portrait img{animation-delay:1.3s}
 @keyframes idleBob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-6px) rotate(.6deg)}}
 @keyframes bossGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,92,168,.55))}50%{filter:drop-shadow(0 0 16px rgba(255,92,168,.95))}}
 body.act-2{background:radial-gradient(900px 480px at 15% -5%,rgba(188,108,255,.42),transparent 60%),radial-gradient(900px 520px at 88% 0%,rgba(255,92,168,.26),transparent 60%),radial-gradient(760px 620px at 50% 115%,rgba(0,240,255,.26),transparent 62%),linear-gradient(180deg,#1E0F3D 0%,#120A30 52%,#08061C 100%)}
 body.act-3{background:radial-gradient(900px 480px at 15% -5%,rgba(255,77,109,.4),transparent 60%),radial-gradient(900px 520px at 88% 0%,rgba(188,108,255,.3),transparent 60%),radial-gradient(760px 620px at 50% 115%,rgba(255,184,107,.24),transparent 62%),linear-gradient(180deg,#2B0E2E 0%,#170A26 52%,#0A0514 100%)}
 body.boss-room #topbar{border-bottom-color:var(--red);box-shadow:0 4px 28px rgba(255,77,109,.5)}
-@media(prefers-reduced-motion:reduce){.enemy .portrait svg,.fighter .portrait svg,.card.just-drawn,.reveal-wrap .card{animation:none}}
+@media(prefers-reduced-motion:reduce){.enemy .portrait img,.fighter .portrait img,.card.just-drawn,.reveal-wrap .card{animation:none}}
 .card .rarity{font-size:11px;letter-spacing:.2em;color:#8E2A63;font-weight:900}
 .card.unaffordable{filter:grayscale(.8) brightness(.68)}
 .card.selected{outline:4px solid var(--gold);outline-offset:2px}
@@ -122,8 +122,8 @@ body.boss-room #topbar{border-bottom-color:var(--red);box-shadow:0 4px 28px rgba
 .fighter .fname{font-size:21px;font-weight:900;color:var(--gold);text-align:center}
 .fighter .fsub{font-size:13.5px;color:#CFC6FF;font-weight:700}
 .portrait{width:126px;height:126px;margin:4px 0}
-.portrait svg{width:100%;height:100%}
-.pixel-sprite{image-rendering:pixelated}
+.portrait img{width:100%;height:100%;object-fit:contain}
+.hq-art{display:block;object-fit:contain}
 .fighter .hpbar,.enemy .hpbar{width:100%;height:19px}
 .hptext{font-size:16px;margin-top:4px;font-weight:900}
 .badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;min-height:28px}
@@ -250,7 +250,7 @@ body.boss-room #topbar{border-bottom-color:var(--red);box-shadow:0 4px 28px rgba
 .summary{background:var(--panel);border:3px solid var(--gold);border-radius:20px;padding:22px 38px;
   font-size:19px;line-height:1.7;margin-top:16px;text-align:center;font-weight:700}
 .summary b{color:var(--gold)} .summary .big{font-size:30px;color:var(--cyan)}
-.end-art svg{filter:drop-shadow(0 14px 20px rgba(0,0,0,.6))}
+.end-art img{filter:drop-shadow(0 14px 20px rgba(0,0,0,.6))}
 footer{position:relative;z-index:1;text-align:center;padding:10px;font-size:13px;color:#B9B0E8;font-weight:700}
 @media(max-width:980px){
   #arena{grid-template-columns:1fr}
@@ -275,8 +275,10 @@ footer{position:relative;z-index:1;text-align:center;padding:10px;font-size:13px
    3 acts, branching maps, readable intents (bosses sometimes bluff, with a
    dashed-pill tell), 24 cards, relics, shop/rest/events,
    act bosses + final boss with phases, victory/defeat, autosave, PT/EN.
-   All monsters and art are original SVG drawn in code, in Wilson's pixel-art
-   RPG chibi premium style (master prompt, 2026-12-29) and a neon palette. No copied characters. */
+   All monsters and art are original, in Wilson's 1990s comic-book (HQ)
+   style — he generated every character in his own generator from his
+   prompts (2026-12-30) and they ship as cut-out WebP art in game/art/.
+   No copied characters. */
 const PALETTE={pink:"#FF5CA8",cyan:"#00F0FF",purple:"#BC6CFF",peach:"#FFB86B",night:"#0B0F2B",gold:"#FFD166"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -285,7 +287,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------------- i18n ---------------- */
 const T={
 en:{begin:"Begin the descent",continue:"Continue run",newRun:"New run",how:"How to play",deck:"Deck",help:"Help",mute:"Sound",lang:"PT",
-tag:"A <span class='p'>neon</span> roguelike deckbuilder of <span class='c'>pixel-art RPG monsters</span> and <span class='o'>golden cards</span>",
+tag:"A <span class='p'>neon</span> roguelike deckbuilder of <span class='c'>1990s comic-book monsters</span> and <span class='o'>golden cards</span>",
 intro:"Cross <b>3 acts</b> of the glowing grove. Read every monster's <span class='p'>intent</span> before it strikes, build your deck card by card, gather relics, rest, haggle — and cut out the <b>Heartrot</b> at the grove's heart.",
 howBody:"<b>Combat:</b> 3 Energy, 5 cards a turn. Click a card to play it on the glowing target; click a monster to change target. The pill above a monster is <span class='p'>exactly</span> what it does next — except <b>bosses sometimes bluff</b> (about 1 turn in 4, never on their first turn and never twice in a row): they show a fake move of the opposite kind, attacking when they look calm or calming down when they look ready to strike. The tell is a <b>dashed, slightly tilted pill with a tiny ?</b>, and the incoming-damage readout is marked <b>?</b> while a bluff is up — the real move is revealed in the log when it lands. <b>Exposed</b> = +50% damage taken · <b>Wilted</b> = −25% damage dealt · <b>Blight</b> = poison each turn · <b>Bloom</b> = +attack damage · <b>Thorns</b> = attackers take damage · <b>Exhaust</b> = the card leaves the battle after one use (it returns next battle; Powers exhaust too). <b>Gold</b> ◈ buys cards, relics, healing and card removal at the shop — removing a weak card makes your strong cards come up more often.<br><b>Map:</b> only glowing gold nodes with ▶ are clickable. You climb one floor at a time along the lines; at a fork you pick one branch and the other closes, so look ahead before committing. Battles, elites (relic!), campfires, shop, omens, treasure — each act ends in a boss. Death ends the run; a new seed grows a new grove. The <b>Full deck</b> button in combat (or the D key) shows every card you own, grouped by hand / draw / discard / exhaust. Keys: 1–9 select, Enter play, ←/→ target, E end turn, D deck.",
 act:"Act",floor:"Floor",gold:"Gold",seed:"Seed",hp:"HP",energy:"Energy",draw:"Draw",discard:"Discard",exhaust:"Exhaust",
@@ -312,7 +314,7 @@ removeWhy:"Why remove? A leaner deck draws your strongest cards more often — t
 revealTitle:"A gift from the grove!",revealLede:"This card joins your deck:",revealOk:"Lovely, thank you!",
 drewCards:"Drew:",continueNote:"Your run autosaves after every move — close the tab and Continue picks up right here, even mid-battle."},
 pt:{begin:"Começar a descida",continue:"Continuar partida",newRun:"Nova partida",how:"Como jogar",deck:"Baralho",help:"Ajuda",mute:"Som",lang:"EN",
-tag:"Um deckbuilder roguelike <span class='p'>neon</span> de <span class='c'>monstros em pixel art RPG</span> e <span class='o'>cartas douradas</span>",
+tag:"Um deckbuilder roguelike <span class='p'>neon</span> de <span class='c'>monstros em HQ anos 90</span> e <span class='o'>cartas douradas</span>",
 intro:"Atravesse <b>3 atos</b> da floresta brilhante. Leia a <span class='p'>intenção</span> de cada monstro antes do golpe, monte seu baralho carta a carta, pegue relíquias, descanse, negocie — e arranque o <b>Heartrot</b> do coração da floresta.",
 howBody:"<b>Combate:</b> 3 de Energia, 5 cartas por turno. Clique numa carta para jogar no alvo brilhante; clique num monstro para trocar o alvo. A plaquinha sobre o monstro é <span class='p'>exatamente</span> o que ele faz em seguida — exceto que <b>chefes às vezes blefam</b> (mais ou menos 1 turno em cada 4, nunca no primeiro turno deles e nunca duas vezes seguidas): eles mostram um golpe falso do tipo oposto, atacando quando parecem calmos ou se acalmando quando parecem prontos para bater. A pista é a <b>plaquinha tracejada, levemente torta, com um ? pequenininho</b>, e o contador de dano vindo fica marcado com <b>?</b> enquanto houver blefe — o golpe de verdade aparece no diário quando acontece. <b>Exposto</b> = +50% de dano sofrido · <b>Murcho</b> = −25% de dano causado · <b>Praga</b> = veneno por turno · <b>Florescer</b> = +dano de ataque · <b>Espinhos</b> = quem ataca sofre dano · <b>Exaurir</b> = a carta sai da batalha depois de um uso (volta na próxima batalha; Poderes também exaurem). <b>Ouro</b> ◈ compra cartas, relíquias, cura e remoção de carta na loja — remover uma carta fraca faz suas cartas fortes aparecerem mais.<br><b>Mapa:</b> só os nós dourados brilhando com ▶ são clicáveis. Você sobe um andar por vez seguindo as linhas; numa bifurcação, escolha um ramo e o outro fecha — olhe o caminho antes de decidir. Batalhas, elites (relíquia!), fogueiras, loja, presságios, tesouro — cada ato termina num chefe. Morrer encerra a partida; uma nova semente faz uma nova floresta. O botão <b>Baralho completo</b> no combate (ou a tecla D) mostra todas as suas cartas, agrupadas por mão / compra / descarte / exaurir. Teclas: 1–9 seleciona, Enter joga, ←/→ alvo, E encerra o turno, D baralho.",
 act:"Ato",floor:"Andar",gold:"Ouro",seed:"Semente",hp:"Vida",energy:"Energia",draw:"Comprar",discard:"Descarte",exhaust:"Exaurir",
@@ -341,45 +343,34 @@ drewCards:"Comprou:",continueNote:"Sua partida salva sozinha a cada jogada — f
 let LANG=(typeof localStorage!=="undefined"&&localStorage.getItem("gg-lang"))||"en";
 const t=()=>T[LANG]||T.en;
 
-/* ---------------- pixel-art RPG chibi premium sprites (Wilson master prompt, 2026-12-29) ----------------
-/* Every character redrawn on a 32x30 pixel grid, drawn in code as crisp
-   SVG pixel blocks (no image files, light on weak phones, sharp at any
-   size): slightly large head, compact stylized body, dark outline,
-   3+ shading levels (highlight/light/base/shade), vibrant palette kept
-   per character, full body with a small pixel shadow under the feet.
-   Identity preserved per monster (ears, wings, crown, button eye,
-   thorn crown...), accessories only where they ARE the identity, in a
-   grown-up stylized form — no bows, flowers, cheeks or sparkles.
-   Palette chars: K outline, B base, L light, H highlight, D shade,
-   A accent, a accent shade, plus fixed G gold, C cyan, N green,
-   P pink, W cream-white, E eye, M mouth, F cream, S skin, V violet,
-   T snout pink, X dark hair. B/L/H/D/A/K derive from each card/enemy
-   color pair, so every variant keeps its own palette. */
-const PIXEL_SPRITES={
-hero:[".............KK............G", "............KAAK..........GGG", "............KAAAK........GGGGG", "...........KAAAVAK........GGG", "...........KAAAVAAK........GK", "..........KAAAVAAAAK........K", "..........KAAAVAAAAAK.......K", ".........KAAAVAAAAAAK.......K", "........KAAAVAAAAAAAK.......K", "......KKKKKKKKKKKKKKKKKKKK..K", ".....KaaaaaaaaaaaaaaaaaaK...K", "........KXXXSSSSSSSSXXXK....K", "........KXXSSSSSSSSSSXXK....K", "........KXXSSKKSSSSKKSSXXK..K", "........KXXSSWEESSWEESSXXK..K", "........KXXSSSSSSSSSSXXK....K", "........KXXXSSSSppSSSSXXXK..K", ".........KXXXSSSSSSSSXXXK...K", ".......KXXXKBBBGGBBBKXXXK...K", "......KXXXKBBLBBBBBBKXXXK...K", "......KXXXKBBLBBBBBBKSSK...KK", "......KXXXKBBBBBBBBBK.......K", ".......KXXKGGGGGGGGGGK......K", ".......KKKBBBGGCCGGGBBBKKK..K", "........KBBBBBBBBBBDDK......K", ".......KBBBBBBBBBBBBDDK.....K", "......KBBBLBBBBBBBBBDDDK....K", ".....KBBBLBBBBBBBBBBBDDDK...K", ".....KDDDDDDDDDDDDDDDDDK", ".........KKKK......KKKK"],
-cat:["......KK..............KK", ".....KAAK............KAAK", ".....KAPAK..........KAPAK", ".....KAPPAK........KAPPAK", ".....KAPPPAKKKKKKKKAPPPAK", ".....KBBBBBBBBBBBBBBBBBBK", "....KBLBBBDDBBBBBBDDBBBBBK", "....KBLBBBBBBBBBBBBBBBBBDK", "....KBBBBKKKBBBBBBKKKBBBBK", "....KBBBKCWWKBBBBKCWWKBBBK", "....KBBBKECCKBBBBKECCKBBBK", "....KBBBBKKKBBBBBBKKKBBBBK", "....KBBBBBBBBPPBBBBBBBBBK", "....KBBBBBBBKMMMKBBBBBBBK", ".....KBBBBBBWMMMMWBBBBBK", ".....KBBBBBBBKKKBBBBBBBK", "......KBBBBBBBBBBBBBBBK", "......KBBLLLLLLLLLLLBBK", "......KBBLLLLLLLLLLLBBK.KKK", "......KBBLLLLLLLLLLLBBKKBBBK", "......KBBLLLLLLLLLLLBBK.KBBK", "......KBBBLLLLLLLLLBBBK..KBBK", "......KBBBBBBBBBBBBBBBK..KBBK", ".....KBBBBBBBBBBBBBBBBBK.KBBK", ".....KBBBBBBBBBBBBBBBBBKKBBK", ".....KBBKBBBBBBBBBBBKBBKBBBK", ".....KBBKBBBBBBBBBBBKBKBBBK", "....KKBBKKBBBBBBKKBBKKK", "....KWWK................KWWK", "....KKKK................KKKK"],
-ghost:["...........KKKKKKKKKK", ".........KKAAAAAAAAKK", "........KAAAALLAAAAAAK", ".......KAAAALLAAAAAAAAK", ".......KAAAKKKKKKKKKKAAK", ".......KAAKBBBBBBBBBBKAAK", "......KAAKBLBBBBBBBBBBKAAK", "......KAAKBLBBBBBBBBBBKAAK", "......KAAKBBBBBBBBBBBBKAAK", "......KAAKBBKKKBBBBKKKBBKAAK", "......KAAKBBKCCKBBKCCKBBKAAK", "......KAAKBBKCCKBBKCCKBBKAAK", "......KAAKBBBKKKBBKKKBBBKAAK", "......KAAKBBBBBKKKKBBBBBKAAK", "......KAAKBBBBKMMMMKBBBBKAAK", "......KAAKBBBBKMMMMKBBBBKAAK", ".....KAAKBBBBBKMMKBBBBBKAAK", "....KAAAKBBBBBBBBBBBBBKAAAK", "...KAAAKBBBBBBBBBBBBBBBKAAAK", "...KAAKBBBBBBBBBBBBBBBBBKAAGG", "....KKKBBBBBBBBBBBBBBBBBKKKGGK", "......KBBBBBBBBBBBBBBBBBDK", "......KBLBBBBBBBBBBBBBBBDK", "......KBLBBDDBBBBBBDDBBBK", "......KBBBBBBBBBBBBBBBBBK", "......KBBBBBBBBBBBBBBBBBK", "......KBBKBBBKBBBKBBBKBBK", "......KBK..KBK..KBK..KBK.KBK", "......KK...KK...KK...KK..KK", ""],
-moth:["....KK....................KK", ".....KPK................KPK", "......KPK...K......K...KPK", ".......KPK.KGK....KGK.KPK", "........KK.KGGGGGKK.KK", "..KKKKK....KBBBBBBK......KKKKK", ".KAAAAAK..KBLBBBBBBK....KAAAAAK", ".KAAHHAAK.KBLBBBBBBK...KAAHHAAK", "KAAHHHHAAKKBBBBBBBBK..KAAHHHHAAK", "KAAHKKKHAAKBBKKKKBBK.KAAHKKKHAAK", "KAAHKCKHAAKBKCECECKB.KAAHKCKHAAK", "KAAHKKKHAAKBKCECECKB.KAAHKKKHAAK", ".KAAHHHAAKKBBKKKKBBK...KAAHHHAAK", ".KAAAAAAAK.KBBMMBBK....KAAAAAAAK", "..KAAAAAK..KBWMMWBK.....KAAAAAK", "..KAAKAAAK.KBBBBBBK.....KAAAKAAK", "...KAAKAAK.KBBBBBBK....KAAKAAK", "...KAAKAAKKBBBBBBBBK...KAAKAAK", "....KAAKAKKBDDDDDDBK..KAAKAK", "....KAAKK.KBBBBBBBBK...KKAAK", ".....KAAK.KBDDDDDDBK...KAAK", "..........KBBBBBBBBK", "...........KBBBBBBK", "...........KBDDDDBK", "...........KBBBBBBK", "............KBBBBK", "............KDDDDK", ".............KBBK", "............KK....KK", "...........KKK....KKK"],
-golem:["..........KK..KKK..KK", ".........KNNKKNNNKKNNK", "........KNNNNNNNNNNNNK", ".......KNNNKKKKKKKKKNNNK", "......KKKBBBBBBBBBBBBKKK", ".....KBBBLBBBBBBBBBBBBBK", "....KBBBBLBBBBBBBBBBBBBBK", "...KDDKBBBBBBBBBBBBBBBBKDDK", "..KDDDDKBBKKKBBBBKKKBBKDDDDK", "..KDDDDKBKNNNKBBKNNNKBKDDDDK", "..KDDDDKBKNNNKBBKNNNKBKDDDDK", "..KDDDDKBBKKKBBBBKKKBBKDDDDK", "..KDDDDKBBBBBBKKBBBBBBKDDDDK", "..KDDDDKBBBBKMMMMKBBBBKDDDDK", "...KDDDKBBBBWMMMMWBBBBKDDDK", "...KDDDKBBBBBBBBBBBBBBKDDDK", "...KDDDKBBBBBKKKKBBBBBKDDDK", "...KDDDKBBBBKCCCCKBBBBKDDDK", "...KDDDKBBBKCWWWWCKBBBKDDDK", "...KDDDKBBBKCWWWWCKBBBKDDDK", "...KAAAKBBBBKCCCCKBBBBKAAAK", "...KDDDKBBBBBKKKKBBBBBKDDDK", "...KKKKBBBBBBBBBBBBBBKKKK", "......KBBBBBBBBBBBBBBBBK", "......KBBBDDBBBBBBDDBBBK", "......KBBBBBBBBBBBBBBBBK", ".......KBBBBBBK...KBBBBBBK", ".......KBBBBBBK...KBBBBBBK", "......KBBBBBBBK...KBBBBBBBK", "......KKKKKKKKK...KKKKKKKKK"],
-boar:[".............KK..KK", "............KAAKKAAK", "...........KAAAKAAK", "..........KAAKAAKAAK", ".....KK...KAAAAAAAAK.....KK", "....KAAK.KBBBBBBBBBBK...KAAK", "....KAPAKBLBBBBBBBBBBK.KAPAK", "....KAPKBLBBBBBBBBBBBBKAPPAK", ".....KKKKBBBBBBBBBBBBBBKKKK", ".....KBBBBBBBBBBBBBBBBBBBBK", ".....KBBKKKKKBBBBBBKKKKKBBK", ".....KBBKWEEKBBBBBBKWEEKBBK", ".....KBBKEEEKBBBBBBKEEEKBBK", ".....KBBBKKKBBBBBBBBKKKBBBK", ".....KBBBBBBBBBBBBBBBBBBBBK", ".....KBBBBBBKKKKKKKKBBBBBBK", ".....KBBBBBKTTTTTTTTKBBBBBK", "....KWKBBBKTTKKTTKKTKBBBKKWK", "....KWWKBBKTTKKTTKKTKBBKWWK", ".....KWWKBBKKKKKKKKBBKWWK", "......KKKBBBBBBBBBBBBKKK", "......KBBBBBBBBBBBBBBBBK", "......KBDDDDDDDDDDDDDDBK", "......KBBBBBBBBBBBBBBBBK", "......KBBBBBBBBBBBBBBBBK", "......KBBBBBBK.....KBBBBBBK", "......KBBBBBBK.....KBBBBBBK", "......KBBBBBBK.....KBBBBBBK", ".....KKKKKKKKK.....KKKKKKKKK", ".....KAAAAAAAK.....KAAAAAAAK"],
-stag:["...KK......................KK", "...KGK.KG..............GK.KGK", "....KGKKGK............KGKKGK", "....KGGKKGK..........KGKKGGK", ".....KGGKKGK........KGKKGGK", "......KGGKKGK......KGKKGGK", ".......KGGGGK.....KGGGGK", "........KKKBBBBBBKKK", ".......KBLBBBBBBBBBBK", "......KKKBBBBBBBBBBBBKKK", ".....KAAKBBBBKCCKBBBBKAAK", ".....KAAKBBBKCCKBBBBKAAK", "......KKKBBBKCCCCKBBBKKK", "........KBBKKKBBBBKKKBBK", "........KBKWEEKBBKWEEKB", "........KBKEEEKBBKEEEKB", "........KBBKKKBBBBKKKBBK", "........KBBBBBBBBBBBBBBK", ".........KBBBFFFFFFBBBK", ".........KBBFFFKKKFFFBBK", "..........KBFFFFFFFFFFBK", "..........KBBFFKKKKFFBBK", "...........KBBBBBBBBBBK", "..........KBBBBBBBBBBDDK", ".........KBBBBBBBBBBBBDDK", ".........KBBKBBBBBBKBBK", ".........KBBK.KBBK.KBBK", ".........KBBK.KBBK.KBBK", "........KKKK.KKKK.KKKK", "........KAAK.KAAK.KAAK"],
-treant:["........KKK...KKKK...KKK", "......KKNNNKKKNNNNKKKNNNKK", "....KKNNNNNNNKKNNNNNNNKK", "...KNNnNNNNNNNNNNNNNNNNnNNK", "...KNNnNNNNNNPPNNNNNNnNNNK", "...KNNNNNNNPPPPNNNNNNNNNNK", "....KNNnNNNNNNNNNNNNnNNNK", ".....KKNNNNNNNNNNNNNNNNKK", ".......KKKKKKKKKKKKKKKKKK", "..KK.....KBBBBBBBBBBBBK.....KK", ".KAAK....KBLBBBBBBBBBBK....KAAK", ".KAAAK...KBLBKKKBBKKKBLBK.KAAAK", "..KAAK...KBBKNNNKNNNKBBK..KAAK", "...KAAK..KBBKEEEKEEKBBK..KAAK", "....KAAK.KBBBKKKBBKKKBBBKAAK", ".....KAAKKBBBBBBKKBBBBBKAAK", "......KAAKBBBBBKMMMMKBKAAK", ".......KAKBBBBWMMMMWBKAAK", "........KKBBBBBBKKBBKKBBK", ".........KBBBBBBBBBBBBBBK", ".........KBBDDBBBBBBDDBBK", ".........KBBBBBBBBBBBBBBK", ".........KBBDDBBBBBBDDBBK", ".........KBBBBBBBBBBBBBBK", ".........KBBBBBBBBBBBBBBK", "........KBBBBBBBBBBBBBBBBK", ".......KBBBKBBBBBBBBKBBBK", "......KBBBK.KBBBK.KBBBKKBBBK", ".....KKKKK.KKKKK.KKKKKKKKKK", ".....KAAAK.KAAAK.KAAAKKAAAK"],
-shroom:["...........KKKKKKKKKK", "........KKKKBBBBBBBBKKKK", "......KKBLBBBBBBBBBBBBBBKK", ".....KBLBBWWBBBBBBBBWWBBBK", "....KBLBWWWWBBBBBBWWWWBBBK", "...KBBBBWWBBBBBBBBBBBBBBBK", "...KBBBBBBBBBBBBBBBBWWBBBBK", "..KBBBBBBBBBBBBBBBBBWWWWBBK", "..KBBBBBBBBBBBBBBBBBBWWBBBK", "..KDDDDDDDDDDDDDDDDDDDDDDDDK", "...KKKKKKKKKKKKKKKKKKKKKKKKKK", ".........KFFFFFFFFFFFFFFK", "........KFFFFFFFFFFFFFFFFK", "........KFFKKKFFFFFFFFKKKFFK", "........KFFKWEEFFFFKWEEKFFK", "........KFFKEEEFFFFKEEEKFFK", "........KFFFKKKFFFFKKKFFFK", ".....KK.KFFFFFFFFFFFFFFFFKK", "....KAAKKFFFFFKMMMMKFFFFKAAK", "....KAAKKFFFFWMMMMWFFFFKKAAK", "....KAAK.KFFFFFFFFFFFFFFKAAK", ".....KK..KFFFFFFFFFFFFFFKK", ".........KAAFFFFFFFFFFAAK", ".........KAAFFFFFFFFFFAAK", ".........KAAFFFFFFFFFFAAK", "..........KAAFFFFFFFFAAK", "..........KFFFFFFFFFFK", "..........KFFFFK..KFFFFK", ".........KKKKKK...KKKKKK", ".........KAAAAK...KAAAAK"],
-fish:["..............KKKK", ".............KAAAAK", "............KAAAAAAK", "...........KAAKAAAAK", "..........KKKBBBBBKKK...KK", ".......KKKKBBBBBBBBBBKKKAAK", ".....KKBLBBBBBBBBBBBBBKAAAK", "....KBLBBBBBBBBBBBBBBKAAAAK", "...KBLBBBBBBBBBBBBBBKAAAAAK", "...KBBBBKKKBBBBBBBBBBBBBBKAAK", "...KBBBKWEEKBBBBBBBBBBBBKAAK", "...KBBBKEEEKBBBBBBBBBBBBBKAAK", "...KBBBBKKKBBBBBBBBBBBBBBKAAK", "...KBBBBBBBBBBBBBBBBBBBBBDKAAK", "..KKMMMMMMMMMMMMMMMMMMMMKKAAK", "..KMWWKWWKWWKWWKWWKWWKWWKAAK", "..KMMMMMMMMMMMMMMMMMMMMMMKAAK", "...KWWKWWKWWKWWKWWKWWKWWKK", "...KKMMMMMMMMMMMMMMMMMMKK", "....KBBBBBBBBBBBBBBBBDDK", ".....KBBBBBBBBBBBBBBDDK", "......KBBAAAAABBBBBBBK", "......KBAAAAAAABBBBBBK", ".......KAAAAAAABBBBBK", "........KKAAAABBBBBBK", "..........KKKBBBBBBBK", "............KKBBBBBK", ".............KKKKKKK", "", ""],
-plush:["...........K...K...K", "..........KGK.KGK.KGK", "..........KGGKGGKGGK", "..........KGGGGGGGGGK", "..........KgGgGgGgGgK", ".....KK...KKKKKKKKKKK....KK", "....KAAK.KBBBBBBBBBBBK..KAAK", "....KAPAKBLBBBBBBBBBBBKKAPAK", "....KAPKBLBBBBBBBBBBBBKAPPAK", ".....KKKKBBBBBBBBBBBBBBKKKK", ".....KBBBBBBBBBBBBBBBBBBBBK", ".....KBBKKKKKBBBBBBBBKKKBBBK", ".....KBKGEEEGKBBBBBBKWEEKBBK", ".....KBKGEKEGKBBBBBBKEEEKBBK", ".....KBBKKKKKBBBBBBBBKKKBBBK", ".....KBBBBBBBBBBBBBBBBBBBBK", ".....KBBBBBBBBKBBKBBBBBBBBK", ".....KBBBBBBKMMMMMMKBBBBBBK", ".....KBBBBBWMMMMMMMMWBBBBBK", ".....KBBBBBBKMMMMMMKBBBBBBK", "......KBBBBBBBKBBKBBBBBBDK", "......KBBBBBBBBKBBBBBBBDDK", ".....KBBBBBBBBBKBBBBBBBBBK", "....KAAKBBBBBBBKBBBBBBBKAAK", "...KAAAKBBBBBBKBBBBBBBKAAAK", "...KAAAKBBBBBBKBBBBBBBKAAAK", "...KWKWKBBBBBBKBBBBBBKWKWK", "......KBBBBBBBBBBBBBBBBK", "......KBBBBBBK.....KBBBBBBK", ".....KKKKKKKKK.....KKKKKKKKK"],
-heart:["......KK...KK.......KK..KK", ".....KnK..KnK..KK..KnK.KnK", ".....KnnKKnnK.KnK.KnnKKnnK", "......KnnKKKKKKKKKKKKKKKnnK", ".....KKBBBBBBBBKKKKBBBBBBBBKK", "....KBLBBBBBBBBKBBKBBBBBBBBBK", "...KBLBBBBBBBBBBKBBBBBBBBBBBK", "...KBLBBBBBBBBBBBBBBBBBBBBBBK", "...KBBBBBBBBBBBBBBBBBBBBBBBDDK", "...KBBBKKKKKBBBBBBBBKKKKKBBBK", "...KBBBKCCCKBBBBBBBBKCCCKBBBK", "...KBBBKCECKBBBBBBBBKCECKBBBK", "...KBBBBKKKBBBBCCBBBBKKKBBBBK", "...KBBBBBBBBBBKCCKBBBBBBBBBBK", "....KBBBBBBBBBKCCKBBBBBBBBBK", "....KBBBBBBKKKKKKKKKKBBBBBBK", "....KBBBBBKMMMMMMMMMMKBBBBBK", "....KBBBBWMMMMMMMMMMMMWBBBBK", ".....KBBBKWWKWWKWWKWWKBBBBK", ".....KBBBKMMMMMMMMMMMMKBBBK", "......KBBKWWKWWKWWKWWKBBBK", "......KBBKKMMMMMMMMMMKKBBK", ".......KBBBKKKKKKKKKKBBBK", "........KBBBBBBBBBBBBBBBK", ".........KBBBBBBBBBBBBBK", "..........KBBBBBBBBBBBK", "...........KBBBBBBBBBK", "............KBBBBBBBK", ".............KBBBBBK", "..............KBBBK"],
-imp:[".......KK..............KK", "......KAAK............KAAK", "......KAAAK..........KAAAK", ".......KAAAKKKKKKKKKKAAAK", "........KBBBBBBBBBBBBBBK", "..KK...KBLBBBBBBBBBBBBBK....KK", ".KAAK..KBLBBBBBBBBBBBBBK...KAAK", ".KAAAK.KBBBBBBBBBBBBBBBK..KAAAK", ".KAAAAKKBBBKKKBBBBKKKBBBKKAAAAK", ".KAAKAAKBBKNNNKBBKNNNKBBKAAKAAK", "..KAAKAKBBKEEEKBBKEEEKBKAAKAAK", "..KAAKAKBBBKKKBBBBKKKBBKAAKAAK", "...KAAKKBBBBBBBBBBBBBBKAAKAK", "...KAAKKKBBKMMMMMMMMKBBKKAAK", "....KAAKKBWMMMMMMMMMMWBKKAAK", "....KAAKKBBKWWKWWKWWKBBBKAAK", ".....KK..KBBKKMMMMKKBBK..KK", "..........KBBBBBBBBBBK", ".........KBBBBBBBBBBBBK", "........KAAKBBBBBBBBKAAK", ".......KAAAKBBBBBBBBKAAAK", ".......KAAAKBBDDDDDDBKAAAK", ".......KWKWKBBBBBBBBKWKWK", "..........KBBBBBBBBBBK", "..........KBBBBBBBBBBK.KK", "..........KBBBBKBBKBBBKAAK", "..........KBBBBK.KBBBKAAAK", "..........KBBBBK.KBBBBKAK", ".........KKKKKK..KKKKKK", ".........KAAAAK..KAAAAK"],
-blob:["........KKK..........KKK", ".......KWWWK........KWWWK", ".......KWEWK........KWEWK", ".......KWWWK........KWWWK", "........KKK..........KKK", ".........KBK........KBK", "......KK..KBK......KBK..KK", ".....KAAK..KBBBBBBBBK..KAAK", ".....KAAAKKKKKBBBBBBBBBBKKKKAAAK", "....KBLBBBBBBBBBBBBBBBBBBBBBBK", "...KBLBBBBBBBBBBBBBBBBBBBBBBBBK", "...KBBBBBBBBBBBBBBBBBBBBBBBBBDDK", "...KBBBBKKKKKKKKKKKKKKKKKKBBBBK", "...KBBBKMMMMMMMMMMMMMMMMMMKBBBK", "...KBBKWWKWWKWWKWWKWWKWWKWWKBBK", "...KBBKMMMMMMMMMMMMMMMMMMMMKBBK", "...KBBKMMMMMMMMMMMMMMMMMMMMKBBK", "...KBBKWWKWWKWWKWWKWWKWWKWWKBBK", "...KBBBKMMMMMMMMMMMMMMMMMMKBBBK", "...KBBBBKKKKKKKKKKKKKKKKKKBBBBK", "...KBBBBBCBBBBBBBBBBBBBBBBBBDDK", "....KBBBBBBDDBBBBBBBBDDBBBBBBK", "....KBBBBBBBBBBBBBBBBBBBBBBBDDK", ".....KBBBBBBBBBBBBBBBBBBBBBBK", ".....KBBBBBBBBBBBBBBBBBBBBBBK", "......KBBBBBBBBBBBBBBBBBBBBK", "......KBBKBBBBBBBBBBBBKBBK", ".....KBBBKBBBBBBBBBBKBBBK", "....KKKKK..............KKKKK", "....KAAAK..............KAAAK"],
-};
-function shadeHex(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16&255,g=n>>8&255,b=n&255;const m=c=>Math.round(f>=0?c+(255-c)*f:c*(1+f));return "#"+[m(r),m(g),m(b)].map(c=>c.toString(16).padStart(2,"0")).join("");}
-function pixelSVG(rows,color,accent,label){
-  const pal={K:shadeHex(accent,-.62),B:color,L:shadeHex(color,.32),H:shadeHex(color,.62),D:shadeHex(color,-.34),A:accent,a:shadeHex(accent,-.34),W:"#FFF7E8",E:"#14082E",G:"#FFD166",g:"#B07C18",P:"#FF5CA8",p:"#8E2A63",C:"#00F0FF",N:"#7CFFB2",n:"#2B8A3E",R:"#E03131",F:"#FFE3C2",S:"#FFD9B3",V:"#BC6CFF",M:"#2E0820",T:"#FFB6D9",O:"#FFB86B",X:"#2B1B4D",x:"#54348C"};
-  let rects='<rect x="7" y="30" width="18" height="1" fill="#000" opacity=".32"/><rect x="10" y="31" width="12" height="1" fill="#000" opacity=".32"/>';
-  rows.forEach((row,y)=>{let x=0;while(x<row.length){const ch=row[x];if(ch==="."){x++;continue;}let w=1;while(x+w<row.length&&row[x+w]===ch)w++;rects+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${pal[ch]||color}"/>`;x+=w;}});
-  return `<svg class="pixel-sprite" viewBox="0 0 32 32" shape-rendering="crispEdges" role="img" aria-label="${label}">${rects}</svg>`;
+/* ---------------- 1990s comic-book (HQ) character art (2026-12-30) ---------------- */
+/* Wilson did not like the code-drawn pixel art, so he generated every
+   character himself in his own generator, in the 1990s comic-book style
+   of his reference (bold ink outlines, dramatic cel shading, vibrant
+   colors), one full-body character per image on pure white. Each art was
+   cut out with clean transparency (no white halo), trimmed and resized
+   to its real display size (max 336px, WebP ~30 KB each, ~468 KB total)
+   so it stays light on weak phones. Identity per character preserved:
+   witch heroine, black cat, ghost, pink horned Maw Mother, eye-winged
+   moth, glowing-core golem, boar, golden-antler stag, treant, mushroom,
+   fish, imp, Plush King (button eye + crown), THE HEARTROT (thorn crown
+   + exposed heart) and the green Maw Blob. Variants that share a kind
+   (Stitch Plush/Plush King, Hex Moth/Moth Queen, Sapling/Elder Treant,
+   Thorn Hound/Void Kitten) share the art, as they shared the sprite. */
+const HQ_ART={hero:"art/hero.webp",cat:"art/cat.webp",ghost:"art/ghost.webp",
+maw:"art/maw.webp",moth:"art/moth.webp",golem:"art/golem.webp",boar:"art/boar.webp",
+stag:"art/stag.webp",treant:"art/treant.webp",shroom:"art/shroom.webp",
+fish:"art/fish.webp",imp:"art/imp.webp",plush:"art/plush.webp",
+heart:"art/heart.webp",blob:"art/blob.webp"};
+/* enemy-id -> art override where the boss has its own painting */
+const ENEMY_ART={mawMother:"maw"};
+function monsterArt(kind,variant){return HQ_ART[ENEMY_ART[variant]||variant]||HQ_ART[kind]||HQ_ART.blob;}
+function monsterSVG(kind,color,accent,uid,variant,size){
+  const key=ENEMY_ART[variant]||variant||kind;
+  const dim=size?` width="${size}" height="${size}"`:"";
+  return `<img class="hq-art" src="${monsterArt(kind,variant)}" alt="${key} monster"${dim} decoding="async" draggable="false">`;
 }
-function monsterSVG(kind,color,accent,uid){return pixelSVG(PIXEL_SPRITES[kind]||PIXEL_SPRITES.blob,color,accent,"monster");}
-function heroSVG(size){return pixelSVG(PIXEL_SPRITES.hero,"#FF5CA8","#7048E8","Grove Keeper").replace("<svg",`<svg width="${size}" height="${size}"`);}
+function heroSVG(size){return `<img class="hq-art" src="${HQ_ART.hero}" alt="Grove Keeper" width="${size}" height="${size}" decoding="async" draggable="false">`;}
 /* ---------------- data: cards ---------------- */
 /* fields: dmg hits block heal energy draw poison weak vuln strength thorns blockNext drawPerTurn all exhaust */
 const CARDS={
@@ -965,10 +956,10 @@ function renderTitle(){
     <h1 class="title">GILDED<br>GROVE</h1>
     <p class="subtitle">${L.tag}</p>
     <div class="hero-row">
-      <span class="bob">${monsterSVG("cat","#3B2A6B","#12082E",11).replace("<svg",'<svg width="132" height="132"')}</span>
+      <span class="bob">${monsterSVG("cat","#3B2A6B","#12082E",11,null,132)}</span>
       <span class="bob2">${heroSVG(196)}</span>
-      <span class="bob">${monsterSVG("ghost","#A5F3FC","#7048E8",12).replace("<svg",'<svg width="132" height="132"')}</span>
-      <span class="bob2">${monsterSVG("blob","#FF8FAB","#C2255C",13).replace("<svg",'<svg width="118" height="118"')}</span>
+      <span class="bob">${monsterSVG("ghost","#A5F3FC","#7048E8",12,null,132)}</span>
+      <span class="bob2">${monsterSVG("blob","#FF8FAB","#C2255C",13,"maw",118)}</span>
     </div>
     <div class="btn-row">
       <button class="big-btn" data-action="start">🌸 ${L.begin}</button>
@@ -1026,7 +1017,7 @@ function renderCombat(){
       id="enemy-${e.uid}" data-action="enemy" data-enemy="${e.uid}" ${targetable?`title="${LANG==="pt"?"Clique para mirar neste monstro":"Click to target this monster"}"`:""}>
       ${e.hp>0?`<span class="intent ${iv.calm?"calm":""} ${iv.bluffing?"bluffing":""}"${iv.bluffing?` title="${esc(L.bluffTell)}"`:""}>${iv.icon} ${esc(iv.text)}<span class="ilabel">${esc(iv.label)}</span>${iv.bluffing?`<span class="bluff-mark" aria-hidden="true">?</span>`:""}</span>`:""}
       <span class="fname">${esc(e.name)}${e.final&&e.phase===2?" · II":""}</span>
-      <span class="portrait">${monsterSVG(e.art[0],e.art[1],e.art[2],e.uid)}</span>
+      <span class="portrait">${monsterSVG(e.art[0],e.art[1],e.art[2],e.uid,e.id)}</span>
       <span class="hpbar"><i style="width:${clamp(e.hp/e.maxHp*100,0,100)}%"></i></span>
       <span class="hptext">♥ ${e.hp}/${e.maxHp}</span>
       ${badgesHTML([
@@ -1109,7 +1100,7 @@ function renderRest(){
     <button class="ghost-btn" data-action="rest-back">${L.back}</button></div>`;
   }
   return `<div class="screen"><h2>♥ ${L.restTitle}</h2><p class="lede">${L.restLede} · ♥ ${S.hp}/${S.maxHp}</p>
-  <div class="hero-row"><span class="bob">${monsterSVG("cat","#3B2A6B","#12082E",21).replace("<svg",'<svg width="120" height="120"')}</span>${heroSVG(150)}<span class="bob2">${monsterSVG("ghost","#A5F3FC","#7048E8",22).replace("<svg",'<svg width="120" height="120"')}</span></div>
+  <div class="hero-row"><span class="bob">${monsterSVG("cat","#3B2A6B","#12082E",21,null,120)}</span>${heroSVG(150)}<span class="bob2">${monsterSVG("ghost","#A5F3FC","#7048E8",22,null,120)}</span></div>
   <div class="choices">
     <button class="choice-box" data-action="rest-heal"><div class="cicon">♥</div><h3>${L.restHeal}</h3><p>${L.restHealT}</p></button>
     <button class="choice-box" data-action="rest-upgrade"><div class="cicon">✦</div><h3>${L.restUpgrade}</h3><p>${L.restUpgradeT}</p></button>
@@ -1142,9 +1133,9 @@ function renderEnd(){
   let best=0;try{best=Number(localStorage.getItem("gg-best")||0);}catch(e){}
   return `<div class="screen">
   <div class="end-art hero-row">
-    <span class="bob">${monsterSVG(win?"ghost":"cat",win?"#A5F3FC":"#3B2A6B",win?"#7048E8":"#12082E",31).replace("<svg",'<svg width="150" height="150"')}</span>
+    <span class="bob">${monsterSVG(win?"ghost":"cat",win?"#A5F3FC":"#3B2A6B",win?"#7048E8":"#12082E",31,null,150)}</span>
     ${heroSVG(190)}
-    <span class="bob2">${monsterSVG(win?"heart":"blob",win?"#FF8FAB":"#BC6CFF",win?"#C2255C":"#4A0E2E",32).replace("<svg",'<svg width="150" height="150"')}</span>
+    <span class="bob2">${monsterSVG(win?"heart":"blob",win?"#FF8FAB":"#BC6CFF",win?"#C2255C":"#4A0E2E",32,win?null:"maw",150)}</span>
   </div>
   <h2>${win?L.winTitle:L.loseTitle}</h2><p class="lede">${win?L.winLede:L.loseLede}</p>
   <div class="summary"><span class="big">${L.score}: ${score()}</span>${best?`<br>${L.best}: <b>${Math.max(best,score())}</b>`:""}<br>
@@ -1502,7 +1493,7 @@ if(typeof module!=="undefined"&&module.exports){
   module.exports={CARDS,ENEMIES,RELICS,makeCard,cardView,cardText,starterDeck,rollRewardCards,
     buildMap,findNode,availableNodes,newRun,enterRoom,startCombat,playCard,endTurn,combatWon,
     encounterFor,makeEnemy,nextIntent,intentDamage,shownIntentDamage,intentView,
-    incomingDamage,incomingShownDamage,incomingUncertain,incomingBlight,incomingShownBlight,loadMuted,saveMuted,enemyAct,score,monsterSVG,heroSVG,PIXEL_SPRITES,pixelSVG,
+    incomingDamage,incomingShownDamage,incomingUncertain,incomingBlight,incomingShownBlight,loadMuted,saveMuted,enemyAct,score,monsterSVG,heroSVG,HQ_ART,ENEMY_ART,monsterArt,
     get S(){return S;},set S(v){S=v;},rand,afterRoom,nextAct,gainRelic,rollEvent,combatVictory,checkCombatEnd,living,drawCards};
 }
 

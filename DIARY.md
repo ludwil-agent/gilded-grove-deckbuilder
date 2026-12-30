@@ -139,3 +139,33 @@ o **padrão visual dos personagens** do Gilded Grove:
   32×30 de todos os personagens, 3+ níveis de sombra, sem formas suaves
   do desenho antigo, identidade mantida, regressões Ömer/Demian,
   simulação idêntica 4/300 — balanceamento intacto).
+
+## 2026-12-30 (madrugada) — Arte HQ anos 90 vira o padrão visual 🎨
+Wilson viu o pixel art publicado e disse, sinceramente, que não gostou.
+Ele mandou a referência dele — heroína bruxinha, gato preto, fantasma e
+monstro rosa em traço de HQ dos anos 1990 — e pediu esse estilo em todos
+os personagens, fiel à identidade de cada um. A geração de imagem aqui
+dentro bloqueou, então foram preparados os prompts de todos os
+personagens (`prompts-hq-anos-90-personagens.md`) e o Wilson gerou as
+artes no gerador dele, uma por uma, corpo inteiro em fundo branco puro:
+heroína, gato, fantasma, monstro rosa, mariposa, golem, javali, cervo,
+treant, cogumelo, peixe, imp, Plush King, THE HEARTROT e blob verde —
+15 artes. Com o sim explícito dele, tudo foi feito de uma vez:
+
+- Recorte do fundo branco com transparência limpa (sem halo branco sobre
+  os fundos escuros do jogo, conferido em folha de contato), aparadas e
+  redimensionadas para o tamanho real de uso (máx. 336px, WebP ~30 KB
+  cada, ~468 KB no total em `game/art/`), leves para celular fraco.
+- Mapeamento: o jogo tem 14 tipos de sprite e vieram 15 artes. O monstro
+  rosa de chifres e flor virou a pintura própria da chefe **Maw Mother**
+  e o blob verde ficou como **Maw Blob** — nenhuma arte sobrou e nenhum
+  personagem ficou sem arte. Variantes que já dividiam sprite seguem
+  dividindo pintura (Stitch Plush/Plush King, Hex Moth/Moth Queen,
+  Blight Sapling/Elder Treant, Thorn Hound/Void Kitten).
+- Todos os lugares trocados: combate (retrato de inimigo e da heroína),
+  cartas, tela inicial, fogueira e telas de vitória/derrota. Animações
+  mantidas (balanço parado, brilho pulsante de chefe), mecânicas,
+  balanceamento e ajuda intactos. Textos "pixel-art RPG" viraram
+  "1990s comic-book monsters" / "monstros em HQ anos 90" EN/PT e README.
+- O estilo HQ anos 90 é o novo padrão visual dos personagens,
+  substituindo o pixel art do prompt mestre, que o Wilson não gostou.
