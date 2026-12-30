@@ -57,6 +57,15 @@ the wandering peddler, answer omens, open treasure — and cut out
   weak phones. Neon palette: pink `#FF5CA8`, cyan `#00F0FF`, purple
   `#BC6CFF`, peach `#FFB86B` on deep night `#0B0F2B`. No copied
   characters.
+- **Characters in action (2026-12-30):** Wilson then generated one
+  action video per character (white background, fixed camera, ready →
+  strike → ready). The frames were cut out, aligned so the loop does
+  not jump, and shipped as animated WebP loops (`game/art/anim/`, 12
+  frames, ~1.6 s, ~75–140 KB each, ~1.6 MB for all 15) playing inside
+  the cards, in combat portraits and on the title screen. Playing a
+  card makes its character leap at the target with a glowing trail.
+  The still painting remains the fallback, and reduced-motion players
+  get the still art.
 - **Friendly:** English/Portuguese toggle, autosave in the browser, best
   score, keyboard (1–9, Enter, arrows, E) and mouse/touch, synthesized
   sound with mute, shareable `?seed=` runs, fully static/offline.

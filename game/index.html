@@ -112,6 +112,10 @@ body.act-2{background:radial-gradient(900px 480px at 15% -5%,rgba(188,108,255,.4
 body.act-3{background:radial-gradient(900px 480px at 15% -5%,rgba(255,77,109,.4),transparent 60%),radial-gradient(900px 520px at 88% 0%,rgba(188,108,255,.3),transparent 60%),radial-gradient(760px 620px at 50% 115%,rgba(255,184,107,.24),transparent 62%),linear-gradient(180deg,#2B0E2E 0%,#170A26 52%,#0A0514 100%)}
 body.boss-room #topbar{border-bottom-color:var(--red);box-shadow:0 4px 28px rgba(255,77,109,.5)}
 @media(prefers-reduced-motion:reduce){.enemy .portrait img,.fighter .portrait img,.card.just-drawn,.reveal-wrap .card{animation:none}}
+/* attack leap: the card's character jumps at the target when played */
+.leap-clone{position:fixed;z-index:65;pointer-events:none;object-fit:contain;
+  filter:drop-shadow(0 0 14px rgba(255,209,102,.95)) drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.leap-trail{opacity:.45;filter:drop-shadow(0 0 10px rgba(255,92,168,.8)) blur(1px)}
 .card .rarity{font-size:11px;letter-spacing:.2em;color:#8E2A63;font-weight:900}
 .card.unaffordable{filter:grayscale(.8) brightness(.68)}
 .card.selected{outline:4px solid var(--gold);outline-offset:2px}
@@ -121,8 +125,8 @@ body.boss-room #topbar{border-bottom-color:var(--red);box-shadow:0 4px 28px rgba
   display:flex;flex-direction:column;align-items:center;position:relative;box-shadow:0 12px 28px rgba(0,0,0,.5)}
 .fighter .fname{font-size:21px;font-weight:900;color:var(--gold);text-align:center}
 .fighter .fsub{font-size:13.5px;color:#CFC6FF;font-weight:700}
-.portrait{width:126px;height:126px;margin:4px 0}
-.portrait img{width:100%;height:100%;object-fit:contain}
+.portrait{width:150px;height:140px;margin:4px 0;display:grid;place-items:center}
+.portrait img{height:100%;width:auto;max-width:100%;object-fit:contain}
 .hq-art{display:block;object-fit:contain}
 .fighter .hpbar,.enemy .hpbar{width:100%;height:19px}
 .hptext{font-size:16px;margin-top:4px;font-weight:900}
@@ -164,7 +168,7 @@ body.boss-room #topbar{border-bottom-color:var(--red);box-shadow:0 4px 28px rgba
 .enemy.targeted{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,209,102,.6),0 14px 30px rgba(0,0,0,.55)}
 .enemy.dead{opacity:.3;filter:grayscale(1)}
 .enemy.elite{border-color:var(--peach)} .enemy.boss{border-color:var(--pink);width:272px}
-.enemy .portrait{width:142px;height:142px}.enemy.boss .portrait{width:168px;height:168px}
+.enemy .portrait{width:168px;height:150px}.enemy.boss .portrait{width:196px;height:176px}
 .enemy .fname{font-size:20px;font-weight:900;color:#fff;text-align:center}
 .intent{position:absolute;top:-19px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:3;
   background:linear-gradient(180deg,#E03131,#8E1F3C);color:#FFE3EC;border:3px solid #fff;border-radius:20px;
@@ -366,15 +370,34 @@ maw:"art/maw.webp",moth:"art/moth.webp",golem:"art/golem.webp",boar:"art/boar.we
 stag:"art/stag.webp",treant:"art/treant.webp",shroom:"art/shroom.webp",
 fish:"art/fish.webp",imp:"art/imp.webp",plush:"art/plush.webp",
 heart:"art/heart.webp",blob:"art/blob.webp"};
+/* Action loops (2026-12-30): Wilson generated one action video per
+   character (white background, fixed camera, ready -> strike -> ready).
+   Frames were cut out with clean transparency, aligned on a fixed crop
+   so the loop does not jump, and shipped as animated WebP in art/anim/
+   (12 frames, ~1.6 s loop). The still painting stays as the fallback if
+   the animation fails to load or the player prefers reduced motion. */
+const HQ_ANIM={hero:"art/anim/hero.webp",cat:"art/anim/cat.webp",ghost:"art/anim/ghost.webp",
+maw:"art/anim/maw.webp",moth:"art/anim/moth.webp",golem:"art/anim/golem.webp",boar:"art/anim/boar.webp",
+stag:"art/anim/stag.webp",treant:"art/anim/treant.webp",shroom:"art/anim/shroom.webp",
+fish:"art/anim/fish.webp",imp:"art/anim/imp.webp",plush:"art/anim/plush.webp",
+heart:"art/anim/heart.webp",blob:"art/anim/blob.webp"};
+const REDUCED_MOTION=typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* enemy-id -> art override where the boss has its own painting */
 const ENEMY_ART={mawMother:"maw"};
-function monsterArt(kind,variant){return HQ_ART[ENEMY_ART[variant]||variant]||HQ_ART[kind]||HQ_ART.blob;}
-function monsterSVG(kind,color,accent,uid,variant,size){
-  const key=ENEMY_ART[variant]||variant||kind;
-  const dim=size?` width="${size}" height="${size}"`:"";
-  return `<img class="hq-art" src="${monsterArt(kind,variant)}" alt="${key} monster"${dim} decoding="async" draggable="false">`;
+function artKey(kind,variant){return HQ_ART[ENEMY_ART[variant]||variant]?ENEMY_ART[variant]||variant:(HQ_ART[kind]?kind:"blob");}
+function monsterArt(kind,variant){return HQ_ART[artKey(kind,variant)];}
+function animArt(kind,variant){return HQ_ANIM[artKey(kind,variant)];}
+function artImg(key,alt,dim){
+  const still=HQ_ART[key],anim=HQ_ANIM[key];
+  if(REDUCED_MOTION||!anim)return `<img class="hq-art" src="${still}" alt="${alt}"${dim} decoding="async" draggable="false">`;
+  return `<img class="hq-art hq-anim" src="${anim}" alt="${alt}"${dim} decoding="async" draggable="false" onerror="this.onerror=null;this.src='${still}'">`;
 }
-function heroSVG(size){return `<img class="hq-art" src="${HQ_ART.hero}" alt="Grove Keeper" width="${size}" height="${size}" decoding="async" draggable="false">`;}
+function monsterSVG(kind,color,accent,uid,variant,size){
+  const key=artKey(kind,variant);
+  const dim=size?` style="height:${size}px;width:auto"`:"";
+  return artImg(key,`${key} monster`,dim);
+}
+function heroSVG(size){return artImg("hero","Grove Keeper",` style="height:${Math.round(size*1.18)}px;width:auto"`);}
 /* ---------------- data: cards ---------------- */
 /* fields: dmg hits block heal energy draw poison weak vuln strength thorns blockNext drawPerTurn all exhaust */
 const CARDS={
@@ -1309,8 +1332,42 @@ function checkCombatEnd(){
   if(combatWon()){combatVictory();return true;}
   return false;
 }
+/* The played card's character leaps at the target with a glowing trail.
+   Pure decoration: a clone flies over the re-rendered board, game logic
+   and timing are untouched. Skipped under reduced motion. */
+function leapFx(uid){
+  if(REDUCED_MOTION||typeof document==="undefined")return;
+  try{
+    const cardEl=document.querySelector(`#hand [data-uid="${uid}"]`);
+    const img=cardEl&&cardEl.querySelector(".art img");
+    if(!img)return;
+    const from=img.getBoundingClientRect();
+    const target=S.enemies.find(e=>e.uid===S.selectedEnemy&&e.hp>0)||living()[0];
+    const tEl=target&&document.getElementById("enemy-"+target.uid);
+    const to=tEl?tEl.getBoundingClientRect():null;
+    const dx=to?(to.left+to.width/2)-(from.left+from.width/2):0;
+    const dy=to?(to.top+to.height/2)-(from.top+from.height/2):-190;
+    for(let i=0;i<3;i++){
+      const c=img.cloneNode();
+      c.removeAttribute("onerror");
+      c.className="leap-clone"+(i?" leap-trail":"");
+      c.style.left=from.left+"px";c.style.top=from.top+"px";
+      c.style.width=from.width+"px";c.style.height=from.height+"px";
+      document.body.appendChild(c);
+      const anim=c.animate([
+        {transform:"translate(0,0) scale(1)",opacity:i?0.45:1},
+        {transform:`translate(${dx*0.55}px,${dy*0.55-70}px) scale(1.9) rotate(-4deg)`,opacity:i?0.35:1,offset:0.55},
+        {transform:`translate(${dx}px,${dy}px) scale(1.35)`,opacity:0}
+      ],{duration:560,delay:i*70,easing:"cubic-bezier(.2,.8,.3,1)",fill:"forwards"});
+      anim.onfinish=()=>c.remove();
+      setTimeout(()=>c.remove(),1100);
+    }
+  }catch(e){}
+}
 function tryPlay(uid){
   if(busy||S.screen!=="combat")return;
+  const playable=S.hand.some(c=>c.uid===uid);
+  if(playable)leapFx(uid);
   const r=playCard(uid);
   if(!r.ok){
     if(r.why==="energy"){toast(t().notEnergy);
@@ -1497,7 +1554,7 @@ if(typeof module!=="undefined"&&module.exports){
   module.exports={CARDS,ENEMIES,RELICS,makeCard,cardView,cardText,starterDeck,rollRewardCards,
     buildMap,findNode,availableNodes,newRun,enterRoom,startCombat,playCard,endTurn,combatWon,
     encounterFor,makeEnemy,nextIntent,intentDamage,shownIntentDamage,intentView,
-    incomingDamage,incomingShownDamage,incomingUncertain,incomingBlight,incomingShownBlight,loadMuted,saveMuted,enemyAct,score,monsterSVG,heroSVG,HQ_ART,ENEMY_ART,monsterArt,
+    incomingDamage,incomingShownDamage,incomingUncertain,incomingBlight,incomingShownBlight,loadMuted,saveMuted,enemyAct,score,monsterSVG,heroSVG,HQ_ART,HQ_ANIM,ENEMY_ART,monsterArt,animArt,artKey,
     get S(){return S;},set S(v){S=v;},rand,afterRoom,nextAct,gainRelic,rollEvent,combatVictory,checkCombatEnd,living,drawCards};
 }
 

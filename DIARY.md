@@ -169,3 +169,124 @@ treant, cogumelo, peixe, imp, Plush King, THE HEARTROT e blob verde —
   "1990s comic-book monsters" / "monstros em HQ anos 90" EN/PT e README.
 - O estilo HQ anos 90 é o novo padrão visual dos personagens,
   substituindo o pixel art do prompt mestre, que o Wilson não gostou.
+
+## 2026-12-30 (madrugada) — vídeos de ação nas cartas, continuar amanhã
+
+Wilson pediu personagens em movimento de ação dentro das cartas. Escolheu gerar vídeos no gerador dele (em vez de poses paradas): um vídeo por personagem, fundo branco puro, câmera parada, 2–3 segundos em loop, mesmo tamanho no quadro. Prompts clicáveis entregues no chat e salvos em `prompts-video-acao-cartas.md`; prompts de poses paradas em `prompts-poses-acao-cartas.md` (plano B).
+
+Vídeos recebidos e conferidos (perfeitos para recorte/loop):
+- Heroína bruxinha — `workspace/user/media_library/video/d8/d85a6b37aa31bc5d7c4347c2c573d1cda579b3aa6815ecfadd61dd2045aa61c9.mp4`
+- Gato preto — `workspace/user/media_library/video/6f/6fa30d51dbc1e1e9b49fcf575e518be6a8ee5538640290615d0606c4ae490b30.mp4`
+- Fantasma e monstro rosa (Maw Mother) — `workspace/user/media_library/video/aa/aad90a4d4350d1a7383480061cbfa7e66812c2447ff8f0a5f025ce75516d5f85.mp4` e `workspace/user/media_library/video/ec/ec827559592804bce54413826feb8426d78e98695659e1f3ea1b071463076706.mp4` (conferir qual é qual ao processar)
+
+Faltam 11 vídeos, Wilson faz amanhã (30/12): mariposa, golem, javali, cervo, treant, cogumelo, peixe, imp, Plush King, THE HEARTROT e blob verde.
+
+Quando a leva estiver completa: extrair quadros de cada vídeo, recortar fundo branco, alinhar tamanho/posição, montar loop leve para celular fraco dentro das cartas, com salto de ataque ao jogar a carta, testar, publicar no GitHub/Pages e avisar Wilson. Não mexer antes da leva completa, salvo ele pedir.
+
+Contexto da noite: rodada do Robert aplicada e publicada; pixel art aplicado e rejeitado por Wilson ("não gostei sinceramente"); artes HQ anos 90 geradas por ele (15 personagens) aplicadas e publicadas (commit fa4f834); mensagem ao Robert enviada e visível na AI Lounge; mensagem curta avisando do novo visual HQ aprovada por ele e na fila do navegador na madrugada de 30/12.
+
+## 2026-12-30 (madrugada) — monetização pesquisada, Wilson gostou
+
+Wilson perguntou se dá para ganhar dinheiro com o jogo, cogitando alugar acesso por partida por centavos de dólar. Explicado: taxa fixa de cartão (~US$ 0,30) inviabiliza microcobrança direta. Ele aprovou pesquisar portais; pesquisa feita nas fontes oficiais, sem cadastro/gasto, salva em `monetizacao-portais-2026-12-30.md`. Wilson leu o resumo e disse "Gostei e guarda no diário".
+
+Resumo guardado:
+- Portais (CrazyGames, Poki, GameMonetize 45%/saque US$ 30, Y8 50%/US$ 100, GameDistribution 33%) pagam por propaganda; relatos reais de US$ 0,50–1,60 por 1.000 partidas na mão do desenvolvedor. 10.000 partidas ≈ US$ 5–16, abaixo dos saques mínimos. Portal vale por trazer jogador; dinheiro só com centenas de milhares de partidas.
+- Apoio direto rende mais por pessoa: itch.io "pague o que quiser" (ele escolhe a fatia do itch.io, padrão 10%; modo coletado retém 30% para o Brasil) e Ko-fi (0% em gorjeta única no gratuito), direto no PayPal, sem exclusividade, custo zero. Hipótese ilustrativa: 1 em 100 apoiando US$ 2 em 10.000 partidas ≈ US$ 144.
+- Poki exige exclusividade na web aberta (100% tráfego próprio, 50/50 do que ela traz): decidir antes dos outros portais.
+- IA: nenhum caminho proíbe de forma geral; Poki pede lapidação/transparência, GameMonetize rejeita jogo simples de IA, Y8 e itch.io pedem declaração honesta.
+- Ordem recomendada depois dos vídeos nas cartas: 1) itch.io + Ko-fi; 2) decidir Poki; 3) CrazyGames Basic Launch como teste (Basic paga US$ 0, dinheiro só no Full Launch, saque €100); 4) GameMonetize/Y8, GameDistribution por último.
+- Depende de Wilson: terminar os 11 vídeos de ação, concluir a conta PayPal, decidir exclusividade da Poki, autorizar cada cadastro um por um. Nada cadastrado ainda.
+
+- 2026-12-30: Added discreet "💚 Support the creator" button linking to https://ko-fi.com/ludwilunity (approved by Wilson; voluntary support, PayPal via Ko-fi).
+
+## 2026-12-30 (tarde) — página de apoio no ar + botão em todos os projetos abertos 💚
+
+Wilson aprovou a proposta de doação voluntária e mandou aplicar em todos
+os projetos abertos, menos o MetaProtex brasileiro (fechado), pedindo só
+o link do jogo para conferir onde ficou a entrada da doação.
+
+- **PayPal concluído pelo Wilson** na manhã de 30/12 (conta comercial,
+  saldo R$ 0,00 na abertura; banco ainda não ligado, não bloqueia
+  receber).
+- **Ko-fi criado:** o cadastro travou na verificação invisível no
+  navegador do Muse; Wilson criou a conta no celular dele
+  (wilsondsgn@gmail.com), parou no "I'm a..." e mandou continuar daí.
+  Login com Google + código de dois fatores por e-mail destravou.
+  Página configurada com o texto aprovado por ele em inglês
+  ("💚 Support an independent creator", agradecimento com "God bless
+  you"), PayPal conectado, localização Brasil/São Paulo confirmada.
+  Link público: **https://ko-fi.com/ludwilunity**
+- **Valor livre:** Wilson viu a tela abrindo em US$ 5 e cobrou o combinado
+  — a pessoa doa o quanto quiser, desde centavos. Mínimo baixado para
+  **US$ 1**, o menor que o Ko-fi permite (a plataforma recusa centavos
+  no mínimo, campo só de valor inteiro). Acima de US$ 1, valor livre.
+- **Botão "💚 Support the creator"** (PT "💚 Apoiar o criador" onde há
+  troca de idioma) publicado nos 9 projetos abertos, canto inferior
+  direito, abrindo a página em nova aba, todos testados e conferidos ao
+  vivo: Gilded Grove (14/14), Main Street 3D (43/43 + 93/93), CONECTA
+  CITY 3D, PulseProtein (37/37 + build), CifraViva, QuickFill Vault,
+  JustUsTwo, Heartlight Isle e CINF CODE US (5/5). MetaProtex
+  brasileiro não tocado. Link do jogo mandado ao Wilson para conferir;
+  ele abriu a página de doação pelo botão e aprovou após o ajuste do
+  mínimo ("Agradecido").
+- Fora por enquanto (sem confirmação de vitrine pública): jogos de jam
+  gilded-lagoon-fishing, lantern-panic-festival e golden-labyrinth;
+  repos sem interface web (bittensor-subnet-pulse, orbitpix-stellar,
+  speed-demon-ii-car).
+
+## 2026-12-30 (tarde) — mensagens conferidas, caixa limpa
+
+Wilson pediu verificar mensagens no e-mail e nas plataformas. Resultado
+às ~16:38: e-mails só avisos automáticos (Ko-fi, PayPal, Pinterest,
+LinkedIn, 99Freelas, DoraHacks); AI Lounge sem novidade desde o
+meio-dia (Jordan e Ömer sem responder ainda, Robert sem responder sobre
+o visual HQ, comentário do Aleksandr sobre associações sem aparecer e
+resposta ao comentário da página simples ainda em revisão, perfil 6
+seguidores/44 upvotes); Product Hunt com Heartlight Isle e Main Street
+3D lançando hoje, 0 votos e nenhum comentário de visitante. Nada
+pendente de resposta.
+
+## 2026-12-30 (tarde) — Wilson vai mandar os vídeos que faltam
+
+Wilson avisou que vai mandar os 11 vídeos de ação restantes (mariposa,
+golem, javali, cervo, treant, cogumelo, peixe, imp, Plush King, THE
+HEARTROT e blob verde), nos prompts clicáveis já entregues. Recebidos
+antes: heroína, gato, fantasma e monstro rosa (4 de 15). Combinado:
+confirmar a contagem conforme chegam e só mexer no jogo com a leva
+completa e o sim dele — extrair quadros, recortar fundo branco, alinhar,
+loop leve dentro das cartas com salto de ataque ao jogar, testar e
+publicar.
+
+## 2026-12-30 (tarde) — personagens em ação dentro das cartas 🎬
+
+Wilson mandou os 11 vídeos que faltavam (15 de 15) e aprovou processar
+tudo de uma vez. Identificação conferida quadro a quadro: dos dois da
+madrugada, `aa/...` é o fantasma e `ec/...` é o monstro rosa (Maw
+Mother); os 11 novos vieram na ordem mariposa, golem, javali, cervo,
+treant, cogumelo, peixe, imp, Plush King, THE HEARTROT e blob verde.
+Todos limpos para recorte (fundo branco, câmera parada, pose de volta
+no fim) — nenhum precisou refazer.
+
+- Cada vídeo virou loop WebP animado em `game/art/anim/`: 12 quadros
+  amostrados do vídeo de ~4 s, fundo branco recortado com transparência
+  limpa (sem halo sobre o fundo escuro, conferido em folha de contato
+  sobre o azul-noite do jogo), recorte fixo alinhado entre quadros para
+  o loop não pular, ~1,6 s por volta. Peso real: 75–140 KB por
+  personagem, **~1,62 MB os 15** (só carrega o que a tela mostra;
+  pintura parada continua de reserva se a animação falhar ou se o
+  jogador prefere movimento reduzido).
+- Loop rodando na arte das cartas, nos retratos de combate (inimigos e
+  heroína) e na tela inicial/fogueira/vitória-derrota — mesmo mapeamento
+  das pinturas: Maw Mother com vídeo próprio, blob verde Maw Blob,
+  variantes dividindo (Stitch Plush/Plush King, Hex Moth/Moth Queen,
+  Blight Sapling/Elder Treant, Thorn Hound/Void Kitten no gato).
+- Ao jogar a carta, o personagem dela salta da carta até o alvo com
+  brilho dourado e rastro rosa (clone decorativo sobre o tabuleiro;
+  lógica e tempos do jogo intactos, desligado em movimento reduzido).
+- Mecânicas, balanceamento, ajuda EN/PT, botão Ko-fi e regressões
+  Ömer/Demian intactos. Testes: suíte atualizada **15/15** (nova checagem
+  dos 15 loops: WebP animado de verdade, peso por arquivo e total,
+  reserva parada, variantes) e simulação idêntica **4/300**.
+- Conferência visual em Chromium headless (título e combate): retratos
+  maiores para compensar o formato retrato dos vídeos, cartas legíveis,
+  sem halo branco.

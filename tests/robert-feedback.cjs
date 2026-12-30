@@ -134,8 +134,9 @@ check("every character renders its HQ painting; files exist and stay light", () 
     total += size;
     const img = kind === "hero" ? G.heroSVG(126)
       : G.monsterSVG(kind, "#FF5CA8", "#5F3DC4", 7);
-    assert.ok(img.includes("<img") && img.includes(G.HQ_ART[kind]),
-      kind + " does not render its painting");
+    assert.ok(img.includes("<img") && img.includes(G.HQ_ANIM[kind]) &&
+      img.includes(G.HQ_ART[kind]),
+      kind + " does not render its action loop with painting fallback");
   }
   assert.ok(total < 700000, "art total too heavy: " + total);
   // every card and enemy kind resolves to a painting
@@ -147,14 +148,45 @@ check("every character renders its HQ painting; files exist and stay light", () 
 check("Maw Mother has her own painting; bosses keep identity art", () => {
   assert.strictEqual(G.monsterArt("blob", "mawMother"), G.HQ_ART.maw);
   assert.ok(G.monsterSVG("blob", "#BC6CFF", "#4A0E2E", 9, "mawMother")
-    .includes("art/maw.webp"));
+    .includes("art/anim/maw.webp"));
   assert.ok(G.monsterSVG("plush", "#FFB86B", "#862E9C", 9, "plushKing")
-    .includes("art/plush.webp"));
+    .includes("art/anim/plush.webp"));
   assert.ok(G.monsterSVG("heart", "#FF4D6D", "#4A0E2E", 9, "heartrot")
-    .includes("art/heart.webp"));
-  assert.ok(G.heroSVG(196).includes("art/hero.webp"), "hero painting gone");
+    .includes("art/anim/heart.webp"));
+  assert.ok(G.heroSVG(196).includes("art/anim/hero.webp"), "hero loop gone");
   assert.ok(html.includes("1990s comic-book monsters") &&
     html.includes("monstros em HQ anos 90"), "HQ texts EN/PT missing");
+});
+
+/* Action loops from Wilson's videos (2026-12-30): every character has an
+   animated WebP, light enough for weak phones, still painting as
+   fallback, attack leap on play, reduced-motion respected */
+check("every character has a light action loop; leap + fallback wired", () => {
+  const kinds = Object.keys(G.HQ_ANIM);
+  assert.strictEqual(kinds.length, 15, "expected 15 animated characters");
+  let total = 0;
+  for (const kind of kinds) {
+    const file = path.join(__dirname, "..", "game", G.HQ_ANIM[kind]);
+    assert.ok(fs.existsSync(file), "missing animation " + G.HQ_ANIM[kind]);
+    const buf = fs.readFileSync(file);
+    assert.strictEqual(buf.toString("ascii", 0, 4), "RIFF", kind + " not WebP");
+    assert.ok(buf.includes("ANIM"), kind + " WebP is not animated");
+    assert.ok(buf.length > 8000 && buf.length < 220000,
+      kind + " animation size " + buf.length);
+    total += buf.length;
+    assert.ok(G.HQ_ART[kind], kind + " lost its still fallback");
+  }
+  assert.ok(total < 2000000, "animations too heavy in total: " + total);
+  for (const needle of ["leapFx", "leap-clone", "leap-trail",
+    "prefers-reduced-motion: reduce", "onerror"]) {
+    assert.ok(html.includes(needle), "missing: " + needle);
+  }
+  // variants share loops exactly like they shared paintings
+  assert.strictEqual(G.animArt("blob", "mawMother"), G.HQ_ANIM.maw);
+  assert.strictEqual(G.animArt("plush", "plushKing"), G.HQ_ANIM.plush);
+  assert.strictEqual(G.animArt("moth", "mothQueen"), G.HQ_ANIM.moth);
+  assert.strictEqual(G.animArt("treant", "elderTreant"), G.HQ_ANIM.treant);
+  assert.strictEqual(G.animArt("cat", "kitten"), G.HQ_ANIM.cat);
 });
 
 /* Regressions: Ömer (mute pref + blight readout), Demian (boss bluff) */
