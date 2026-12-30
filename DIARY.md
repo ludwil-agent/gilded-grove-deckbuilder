@@ -101,3 +101,41 @@ depois (A/B idêntico — balanceamento intacto; bot mais fraco que o da
 medição de 13% registrada em 28/12, por isso o número absoluto menor).
 Mensagem profissional ao Robert preparada para o ok do Wilson antes do
 envio, pelo fluxo dele.
+
+## 2026-12-29 (noite) — Prompt mestre do Wilson vira o padrão visual 🎮
+Wilson mandou o **PROMPT MESTRE — TRANSFORMAÇÃO PARA PIXEL ART RPG CHIBI
+PREMIUM** dele e pediu aplicado nos personagens do jogo, para ficarem
+menos infantis e mais adultos/diferentes. A partir de agora esse prompt é
+o **padrão visual dos personagens** do Gilded Grove:
+
+- Todos os personagens redesenhados em grade de pixels 32×30 desenhada em
+  código (blocos de pixel SVG com `crispEdges`/`pixelated`, sem arquivo de
+  imagem, leve no celular e nítido em qualquer tamanho): heroína
+  (Guardiã de chapéu pontudo, cabelo longo escuro, vestido magenta, cinto
+  dourado, cajado de estrela), monstros comuns, elites e chefes,
+  incluindo Plush King e THE HEARTROT.
+- Estética do prompt: RPG 2D 16-bit com acabamento moderno, cabeça um
+  pouco maior, corpo compacto estilizado, contorno externo escuro,
+  sombreamento pixelado em 3+ níveis (luz/claro/base/sombra derivados da
+  paleta de cada personagem), cores vibrantes respeitando a paleta
+  original, corpo inteiro frontal, sombra pixelada sob os pés.
+- Identidade preservada em cada um (orelhas do gato, capuz e lanterna do
+  fantasma, asas com olho da mariposa, núcleo brilhante do golem, presas
+  do javali, galhos dourados e gema do cervo, copa do treant, chapéu de
+  pintas do cogumelo, mandíbula do peixe, olho de botão + costura + coroa
+  do Plush King, coroa de espinhos + rachaduras brilhantes do Heartrot,
+  chifres/asas do imp, bocarra do blob). Acessório só onde é identidade,
+  em versão adulta/estilizada: saíram laços, flores, bochechas e faíscas
+  da rodada anterior; entraram presas, sobrancelhas bravas, garras e
+  olhos brilhantes.
+- Animações mantidas (balanço parado, brilho pulsante de chefe),
+  mecânicas/balanceamento/ajuda intactos. Textos "cute-weird/fofos"
+  trocados por "pixel-art RPG" EN/PT e no README.
+- Honestidade: pixel art desenhada em código em grade 32×30, não é
+  ilustração gerada em alta resolução; grau estimado ~75% do prompt
+  (estilo, identidade, contorno, sombreamento e apresentação cumprem;
+  detalhe fino de mechas/dobras é limitado pela grade).
+- Testes: suíte `tests/robert-feedback.cjs` atualizada — 14/14 (sprites
+  32×30 de todos os personagens, 3+ níveis de sombra, sem formas suaves
+  do desenho antigo, identidade mantida, regressões Ömer/Demian,
+  simulação idêntica 4/300 — balanceamento intacto).

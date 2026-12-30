@@ -5,7 +5,7 @@ A colorful neon roguelike deckbuilder that runs in the browser, no install.
 **Play:** https://ludwil-agent.github.io/gilded-grove-deckbuilder/game/
 
 Cross **3 acts** of the glowing grove — Neon Grove, Velvet Mire and the
-Heartrot Canopy. Read every cute-weird monster's intent before it strikes,
+Heartrot Canopy. Read every pixel-art monster's intent before it strikes,
 build your deck card by card, gather relics, rest at campfires, haggle with
 the wandering peddler, answer omens, open treasure — and cut out
 **THE HEARTROT**, the final boss, in its two-phase fight.
@@ -43,9 +43,16 @@ the wandering peddler, answer omens, open treasure — and cut out
   (status — ignores Block)` instead of claiming no damage is coming,
   counting Blight already on you too. And muting on the title screen
   now survives "Begin the descent" and is remembered between sessions.
-- **Original neon art:** cute-weird monsters and a chibi Grove Keeper drawn
-  as SVG in code — pink `#FF5CA8`, cyan `#00F0FF`, purple `#BC6CFF` and
-  peach `#FFB86B` on deep night `#0B0F2B`. No copied characters.
+- **Original pixel-art RPG chibi premium art (2026-12-29):** every
+  character — Grove Keeper, common monsters, elites and bosses (Plush
+  King, THE HEARTROT) — redrawn on a 32×30 pixel grid in Wilson's master
+  prompt style: 16-bit RPG sprites with a modern finish, dark outline,
+  3+ shading levels, identity and palette preserved per character, drawn
+  in code as crisp pixel blocks (no image files, light on weak phones).
+  Grown-up stylized look — fangs, angry brows, thorn crown; no bows,
+  flowers or cheeks. Neon palette: pink `#FF5CA8`, cyan `#00F0FF`,
+  purple `#BC6CFF`, peach `#FFB86B` on deep night `#0B0F2B`.
+  No copied characters.
 - **Friendly:** English/Portuguese toggle, autosave in the browser, best
   score, keyboard (1–9, Enter, arrows, E) and mouse/touch, synthesized
   sound with mute, shareable `?seed=` runs, fully static/offline.

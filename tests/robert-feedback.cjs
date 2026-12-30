@@ -110,16 +110,42 @@ check("autosave fields survive JSON round-trip incl. justDrawn", () => {
   assert.ok(html.includes("continueNote"), "persistence note missing on title");
 });
 
-/* 9/10. Music themes per act/boss + cuter art details */
-check("music themes for acts 1-3 and boss; art detail layer present", () => {
+/* 9/10. Music themes per act/boss + pixel-art RPG chibi premium sprites
+   (Wilson master prompt, 2026-12-29: less infantile, more grown-up) */
+check("music themes for acts 1-3 and boss; idle/boss animation kept", () => {
   for (const needle of ["THEMES={", "boss:{melody", "currentTheme",
     "idleBob", "bossGlow", "act-2", "act-3", "boss-room",
-    "details={", "ground shadow"]) {
+    "PIXEL_SPRITES={", "crispEdges", "pixelated"]) {
     assert.ok(html.includes(needle), "missing: " + needle);
   }
-  const svg = G.monsterSVG("plush", "#FFB86B", "#862E9C", 7);
-  assert.ok(svg.includes("<ellipse") && svg.length > 900, "plush art too plain");
-  assert.ok(G.heroSVG(126).includes("FF5CA8"), "hero bow missing");
+});
+check("every character is a 32x30 pixel sprite with 3+ shading levels", () => {
+  const kinds = ["hero","cat","ghost","moth","golem","boar","stag","treant",
+    "shroom","fish","plush","heart","imp","blob"];
+  for (const kind of kinds) {
+    const rows = G.PIXEL_SPRITES[kind];
+    assert.ok(rows, "missing sprite " + kind);
+    assert.strictEqual(rows.length, 30, kind + " rows");
+    rows.forEach(r => assert.ok(r.length <= 32, kind + " row too wide"));
+    const chars = new Set(rows.join("").replace(/\./g, ""));
+    assert.ok(chars.has("K"), kind + " has no dark outline");
+    assert.ok(["B","L","H","D"].filter(c => chars.has(c)).length >= 3,
+      kind + " needs 3+ shading levels");
+    const svg = kind === "hero" ? G.heroSVG(126)
+      : G.monsterSVG(kind, "#FF5CA8", "#5F3DC4", 7);
+    assert.ok(svg.includes('viewBox="0 0 32 32"') && svg.includes("<rect"),
+      kind + " does not render as pixel blocks");
+    assert.ok(!svg.includes("<ellipse") && !svg.includes("radialGradient"),
+      kind + " still has soft cartoon shapes");
+  }
+});
+check("identity kept, infantile accessories gone (no bow/flower/cheeks)", () => {
+  assert.ok(!html.includes("bow(112") && !html.includes("cheeks(") &&
+    !html.includes("sparkle("), "cute accessory layer still present");
+  // crown stays where it IS the identity (Plush King, Heartrot thorns)
+  assert.ok(G.PIXEL_SPRITES.plush.join("").includes("G"), "plush crown gone");
+  assert.ok(G.PIXEL_SPRITES.heart.join("").includes("n"), "heartrot thorns gone");
+  assert.ok(G.heroSVG(126).includes("FF5CA8"), "hero dress color gone");
 });
 
 /* Regressions: Ömer (mute pref + blight readout), Demian (boss bluff) */
